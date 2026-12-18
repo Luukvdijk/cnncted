@@ -77,7 +77,7 @@ export function Header({ lang, t }: { lang: string; t: Dictionary["nav"] }) {
                     isActive(link.href) ? "scale-100" : "scale-0 group-hover:scale-100"
                   }`}
                 />
-                {link.label}
+                <span className="link-line">{link.label}</span>
               </Link>
             ))}
             <Button href={`/${lang}/contact`} variant="ink" className="text-[0.95rem]">

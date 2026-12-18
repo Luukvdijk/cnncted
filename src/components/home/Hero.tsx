@@ -61,9 +61,21 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
     { scope: root },
   );
 
-  // Pause the reel for people who ask for less motion.
+  // The reel loads after the page is done, so the poster (the first big paint) gets
+  // the bandwidth first. People who ask for less motion get the poster only.
   useEffect(() => {
-    if (prefersReducedMotion()) video.current?.pause();
+    const v = video.current;
+    if (!v || prefersReducedMotion()) {
+      setPlaying(false);
+      return;
+    }
+    const start = () => {
+      v.src = site.showreel.src;
+      v.play().catch(() => setPlaying(false));
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
   }, []);
 
   const toggle = () => {
@@ -131,21 +143,20 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
       <div className="mt-16 md:mt-24">
         <div data-reel className="relative aspect-[4/5] overflow-hidden bg-ink md:aspect-video md:max-h-[100svh] md:w-full">
           {/* The poster as a real image: it paints first, long before the reel's first frame. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={site.showreel.poster}
-            alt=""
-            width={1600}
-            height={900}
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcSet={site.showreel.posterMobile} type="image/webp" />
+            <source srcSet={site.showreel.posterWebp} type="image/webp" />
+            <img
+              src={site.showreel.poster}
+              alt=""
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </picture>
           <video
             ref={video}
-            src={site.showreel.src}
-            poster={site.showreel.poster}
-            autoPlay
             muted
             loop
             playsInline

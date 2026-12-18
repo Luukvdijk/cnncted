@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
-import { Cursor } from "@/components/Cursor";
 import { Header } from "@/components/Header";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { getDictionary, isLocale, locales, site } from "@/content";
 import { jsonLd, pageMeta, SITE_URL } from "@/lib/seo";
 import { ServiceWorker } from "@/components/ServiceWorker";
+import { Analytics } from "@/components/Analytics";
 import "../globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -87,8 +87,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <SmoothScroll>
           <Header lang={lang} t={t.nav} />
           {children}
-          <Cursor />
           <ServiceWorker />
+          <Analytics t={t.consent} />
         </SmoothScroll>
       </body>
     </html>

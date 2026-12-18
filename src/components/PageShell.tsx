@@ -7,7 +7,7 @@ export function PageShell({ lang, children }: { lang: Locale; children: React.Re
   const t = getDictionary(lang);
   return (
     <ViewTransition enter="page-in" exit="page-out" default="none">
-      <div id="top">
+      <div id="top" className="bg-paper">
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>

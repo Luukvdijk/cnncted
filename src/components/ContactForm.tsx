@@ -1,12 +1,44 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useId, useRef } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import { sendContact, type ContactState } from "@/app/[lang]/contact/actions";
 import type { Dictionary } from "@/content";
+import { track } from "@/lib/track";
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+type Errors = Partial<Record<"name" | "email", string>>;
 
 export function ContactForm({ t }: { t: Dictionary["contact"] }) {
   const [state, send, pending] = useActionState<ContactState, FormData>(sendContact, { status: "idle" });
   const result = useRef<HTMLDivElement>(null);
+  const [errors, setErrors] = useState<Errors>({});
+  const [shake, setShake] = useState(0);
+
+  const check = (name: "name" | "email", value: string) => {
+    if (name === "name") return value.trim() ? undefined : t.invalid.name;
+    return EMAIL.test(value.trim()) ? undefined : t.invalid.email;
+  };
+  // Errors show when a field is left, never while typing in it.
+  const onBlur = (name: "name" | "email") => (e: React.FocusEvent<HTMLInputElement>) =>
+    setErrors((prev) => ({ ...prev, [name]: check(name, e.target.value) }));
+  const clearOnInput = (name: "name" | "email") => () => errors[name] && setErrors((prev) => ({ ...prev, [name]: undefined }));
+
+  // The server checks too: show its verdict the same way.
+  const [seen, setSeen] = useState(state);
+  if (seen !== state) {
+    setSeen(state);
+    if (state.status === "invalid") {
+      setErrors({
+        name: state.fields.includes("name") ? t.invalid.name : undefined,
+        email: state.fields.includes("email") ? t.invalid.email : undefined,
+      });
+      setShake((n) => n + 1);
+    }
+  }
+
+  useEffect(() => {
+    if (state.status === "sent" || state.status === "mailto") track("generate_lead", { method: state.status === "sent" ? "form" : "email_draft" });
+  }, [state.status]);
 
   // No mail service configured: hand the visitor a ready-made email.
   useEffect(() => {
@@ -29,24 +61,43 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
             <span>{t.mailto.button}</span>
           </a>
         )}
+        <SourcePicker t={t} />
       </div>
     );
   }
 
-  const invalid = state.status === "invalid" ? state.fields : [];
-
   return (
     <form
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        const next: Errors = {
+          name: check("name", String(data.get("name") ?? "")),
+          email: check("email", String(data.get("email") ?? "")),
+        };
+        setErrors(next);
+        if (next.name || next.email) {
+          setShake((n) => n + 1);
+          e.currentTarget.querySelector<HTMLInputElement>(`[name="${next.name ? "name" : "email"}"]`)?.focus();
+          return;
+        }
         startTransition(() => send(data));
       }}
       aria-busy={pending}
       className="grid gap-10"
     >
       <div className="grid gap-10 sm:grid-cols-2 sm:gap-8">
-        <Field label={t.fields.name} name="name" autoComplete="name" required error={invalid.includes("name") ? t.invalid.name : undefined} />
+        <Field
+          label={t.fields.name}
+          name="name"
+          autoComplete="name"
+          required
+          error={errors.name}
+          shake={shake}
+          onBlur={onBlur("name")}
+          onInput={clearOnInput("name")}
+        />
         <Field label={t.fields.company} name="company" autoComplete="organization" />
         <Field
           label={t.fields.email}
@@ -54,7 +105,10 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
           type="email"
           autoComplete="email"
           required
-          error={invalid.includes("email") ? t.invalid.email : undefined}
+          error={errors.email}
+          shake={shake}
+          onBlur={onBlur("email")}
+          onInput={clearOnInput("email")}
         />
         <Field label={t.fields.phone} name="phone" type="tel" autoComplete="tel" />
         <div className="sm:col-span-2">
@@ -72,7 +126,6 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
 
       <Choices legend={t.fields.need} name="need" options={t.needs} type="checkbox" />
       <Choices legend={t.fields.budget} name="budget" options={t.budgets} type="radio" />
-      <Choices legend={t.fields.timing} name="timing" options={t.timings} type="radio" />
 
       <div className="grid gap-2">
         <label htmlFor="contact-message" className="meta text-base">
@@ -87,8 +140,6 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
           className="resize-none border-b-2 border-ink bg-transparent pb-3 text-[1.3rem] font-medium tracking-[-0.02em] outline-none placeholder:text-grey/60 focus:border-lime-deep"
         />
       </div>
-
-      <Choices legend={t.fields.source} name="source" options={t.sources} type="radio" />
 
       {state.status === "error" && (
         <div ref={result} tabIndex={-1} role="alert" className="rounded-[1rem] border-2 border-ink p-5 font-semibold outline-none">
@@ -114,6 +165,9 @@ function Field({
   autoComplete,
   required,
   error,
+  shake = 0,
+  onBlur,
+  onInput,
 }: {
   label: string;
   name: string;
@@ -121,10 +175,23 @@ function Field({
   autoComplete?: string;
   required?: boolean;
   error?: string;
+  shake?: number;
+  onBlur?: React.FocusEventHandler<HTMLInputElement>;
+  onInput?: () => void;
 }) {
   const id = useId();
+  const box = useRef<HTMLDivElement>(null);
+  const hasError = !!error;
+  // A light shake each time a submit finds this field invalid.
+  useEffect(() => {
+    if (!shake || !hasError || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    box.current?.animate(
+      [{ translate: "0 0" }, { translate: "-4px 0" }, { translate: "4px 0" }, { translate: "-2px 0" }, { translate: "0 0" }],
+      { duration: 300, easing: "ease-out" },
+    );
+  }, [shake, hasError]);
   return (
-    <div className="grid gap-2">
+    <div ref={box} className="grid gap-2">
       <label htmlFor={id} className="meta text-base">
         {label}
         {required && <span aria-hidden="true"> *</span>}
@@ -136,6 +203,8 @@ function Field({
         autoComplete={autoComplete}
         required={required}
         maxLength={200}
+        onBlur={onBlur}
+        onInput={onInput}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         className="border-b-2 border-ink bg-transparent pb-3 text-[1.3rem] font-medium tracking-[-0.02em] outline-none focus:border-lime-deep aria-invalid:border-[#c0261d]"
@@ -173,6 +242,40 @@ function Choices({
           </label>
         ))}
       </div>
+    </fieldset>
+  );
+}
+
+/** "How did you find us?" after sending: the answer goes to analytics, not into the email. */
+function SourcePicker({ t }: { t: Dictionary["contact"] }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  return (
+    <fieldset className="mt-10 border-t border-ink/15 pt-8">
+      <legend className="sr-only">{t.fields.source}</legend>
+      <p aria-hidden="true" className="text-[1.05rem] font-semibold">
+        {t.fields.source}
+      </p>
+      {picked ? (
+        <p role="status" className="mt-3 text-[1.05rem]">
+          {t.sourceThanks}
+        </p>
+      ) : (
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          {t.sources.map((option) => (
+            <button
+              key={option}
+              type="button"
+              onClick={() => {
+                setPicked(option);
+                track("lead_source", { source: option });
+              }}
+              className="rounded-full border-[1.5px] border-ink/25 px-4 py-2.5 text-[0.95rem] font-semibold transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-lime"
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      )}
     </fieldset>
   );
 }

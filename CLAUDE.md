@@ -14,6 +14,8 @@ Concept website for Cnncted, a creative marketing agency from Amsterdam (owner F
 - In a hidden browser pane requestAnimationFrame does not run, so GSAP never ticks. In dev, `gsap` is on `window`: `setInterval(() => gsap.ticker.tick(), 30)` drives it for testing.
 - Still a preview: `robots` is noindex in `src/app/[lang]/layout.tsx` and `SITE_URL` in `src/lib/seo.ts` points at cnncted.luukvandijk.com. At launch on cnnctedmedia.com change both, then regenerate `public/og/*.png` (awwwards `og.mjs`, one per page).
 - Contact form: server action `src/app/[lang]/contact/actions.ts` sends through Resend when `RESEND_API_KEY` is set (`CONTACT_TO` defaults to info@cnnctedmedia.com, `CONTACT_FROM` to website@luukvandijk.com). Without a key it opens a prefilled email to info@ instead.
+- Analytics: GA4 via `NEXT_PUBLIC_GA_ID` (`src/components/Analytics.tsx`), loaded only after the cookie banner's "fine". Events: `generate_lead` on a sent form, `lead_source` from the "How did you find us?" picker on the success screen (that answer is not in the email).
+- No cursor follower (Luuk's rule in ATLAS Design preferences): project cards show a "view" label inside the card on hover.
 - SEO/AEO: per-page metadata via `pageMeta()` in `src/lib/seo.ts`, JSON-LD in the layout (Organization, WebSite) and case pages (CreativeWork, BreadcrumbList), `public/llms.txt`, sitemap, robots, manifest, favicon.
 - Error states: `src/app/global-not-found.tsx`, `[lang]/not-found.tsx`, `[lang]/error.tsx`, `global-error.tsx`, and an offline page (`public/offline.html`, served by `public/sw.js`).
 - No em-dashes or en-dashes anywhere.

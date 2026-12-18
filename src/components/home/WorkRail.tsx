@@ -76,7 +76,6 @@ export function WorkRail({ lang, t, cases }: { lang: string; t: Dictionary["work
         })}
         <Link
           href={`/${lang}/work`}
-          data-cursor={t.view}
           className="on-lime group flex aspect-square w-[70vw] shrink-0 snap-start flex-col justify-between rounded-full bg-lime p-10 text-ink sm:w-[22rem] lg:w-[calc(100svh-30rem)] lg:self-center"
         >
           <span className="mt-[18%] text-center text-[clamp(1.8rem,3vw,2.8rem)] leading-[0.95] font-extrabold tracking-[-0.05em]">

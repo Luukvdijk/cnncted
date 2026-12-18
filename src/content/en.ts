@@ -18,6 +18,11 @@ const vid = (name: string, alt: string): Media => ({
 });
 
 export const en: Dictionary = {
+  consent: {
+    text: "We'd like to use Google Analytics to see which pages help. Only with your OK.",
+    accept: "fine",
+    decline: "no thanks",
+  },
   pageMeta: {
     work: "Hospitality, sport, lifestyle and events: photo and video campaigns by Cnncted, shot by our own crew in Amsterdam and beyond.",
     about: "Meet Cnncted: a small, hands-on creative marketing team from Amsterdam that plans the shoot, holds the camera and reads the numbers.",
@@ -119,6 +124,7 @@ export const en: Dictionary = {
     location: "Amsterdam, NL",
     rights: "Cnncted",
     top: "back to top",
+    credit: "Website by Luuk van Dijk",
   },
   workPage: {
     title: "the work",
@@ -160,7 +166,7 @@ export const en: Dictionary = {
       {
         name: "Joshua",
         role: "Photography and film",
-        photo: img("team-joshua.jpg", "Joshua shooting with a telephoto lens from pitch level", 1152, 2048),
+        photo: img("team-joshua-crop.jpg", "Joshua shooting with a telephoto lens from pitch level", 1000, 1250),
       },
     ],
     valuesTitle: "how we work",
@@ -181,17 +187,16 @@ export const en: Dictionary = {
       website: "Website or Instagram",
       need: "What do you need?",
       budget: "Monthly budget",
-      timing: "When would you like to start?",
       source: "How did you find us?",
       message: "Tell us more",
       messagePlaceholder: "Where is your brand now, and where do you want it to be?",
     },
     needs: ["Strategy & brand", "Content & production", "Social & community", "Paid & growth", "All of it", "Not sure yet"],
     budgets: ["Under €2.5k", "€2.5k to €5k", "€5k to €10k", "€10k+"],
-    timings: ["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"],
     sources: ["Instagram", "LinkedIn", "Google", "Recommendation", "Saw your work at an event", "Other"],
     send: "send message",
     sent: { title: "message received", text: "Thanks. We'll get back to you within one business day." },
+    sourceThanks: "Thanks, that helps us a lot.",
     privacy: "We only use your details to reply to you.",
     sending: "sending",
     invalid: { name: "Tell us your name.", email: "That email address doesn't look right." },
@@ -215,6 +220,7 @@ export const en: Dictionary = {
       slug: "hospitality",
       sector: "Hospitality",
       title: "plated, poured, impossible to skip",
+      highlight: "plated",
       summary: "Menu photography and nightlife content for a fine-dining kitchen and bar.",
       client: "Fine-dining kitchen and bar, Amsterdam",
       services: ["Photography", "Content", "Social"],
@@ -235,6 +241,7 @@ export const en: Dictionary = {
       slug: "sport",
       sector: "Sport",
       title: "off the pitch is half the story",
+      highlight: "pitch",
       summary: "Match-day and behind-the-scenes content for a first-team squad.",
       client: "First-team squad and youth academy",
       services: ["Photography", "Video", "Content"],
@@ -268,6 +275,7 @@ export const en: Dictionary = {
       slug: "lifestyle",
       sector: "Lifestyle & automotive",
       title: "built for people who move fast",
+      highlight: "fast",
       summary: "On-the-road content for a lifestyle and automotive audience.",
       client: "Lifestyle and automotive audience",
       services: ["Video", "Content", "Social"],
@@ -290,6 +298,7 @@ export const en: Dictionary = {
       slug: "events",
       sector: "Events & culture",
       title: "the room, the crowd, the night",
+      highlight: "night",
       summary: "Festival, awards and nightlife coverage that captures culture as it happens.",
       client: "Festivals, award shows and nightlife venues",
       services: ["Photography", "Video", "Content"],
@@ -304,7 +313,7 @@ export const en: Dictionary = {
       gallery: [
         img("events-festival.jpg", "Wide shot of a festival crowd and stage", 2048, 1152),
         vid("events-stage", "Violinist performing at the Diversity Sport Awards"),
-        img("events-night.jpg", "Guests laughing at a nightlife event", 1600, 2400),
+        img("events-night.jpg", "Guests laughing at a nightlife event", 1200, 1800),
         img("events-violin.jpg", "Violinist on stage under green and purple lights", 2048, 1152),
       ],
       result: "Same-week recap content, delivered while people were still talking about it.",

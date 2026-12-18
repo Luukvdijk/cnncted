@@ -34,7 +34,6 @@ export function CaseCard({
   return (
     <Link
       href={`/${lang}/work/${c.slug}`}
-      data-cursor={viewLabel}
       className={`group block ${className}`}
       onMouseEnter={() => video.current?.play().catch(() => {})}
       onMouseLeave={() => video.current?.pause()}
@@ -61,6 +60,14 @@ export function CaseCard({
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           )}
+          {/* Hover/focus label inside the card (no cursor follower). */}
+          <span
+            aria-hidden="true"
+            className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-[0.95rem] font-bold tracking-[-0.02em] text-ink opacity-0 transition-[opacity,scale,translate] duration-500 ease-(--ease-out-expo) scale-[0.97] translate-y-2 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+          >
+            {viewLabel}
+            <span aria-hidden="true">→</span>
+          </span>
           <span className="absolute top-4 left-4 flex gap-1.5 text-[0.8rem] font-semibold text-ink">
             <span className="rounded-full bg-paper px-3.5 py-1.5">{c.sector}</span>
             <span className="rounded-full bg-paper/80 px-3.5 py-1.5 backdrop-blur">{c.year}</span>

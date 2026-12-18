@@ -34,8 +34,6 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
     website: text(form, "website"),
     need: form.getAll("need").filter((v): v is string => typeof v === "string").slice(0, 10).join(", "),
     budget: text(form, "budget"),
-    timing: text(form, "timing"),
-    source: text(form, "source"),
     message: text(form, "message", MAX.message),
   };
 
@@ -52,8 +50,6 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
     ["Website or Instagram", data.website],
     ["Needs", data.need],
     ["Monthly budget", data.budget],
-    ["Start", data.timing],
-    ["Found us via", data.source],
     ["Message", data.message],
   ];
   const filled = rows.filter(([, v]) => v);

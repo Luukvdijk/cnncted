@@ -40,6 +40,10 @@ body {
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;
 }
+/* Text links get a soft rounded ring; pills keep their own full radius. */
+a:not(.btn):focus-visible {
+  border-radius: 0.35em;
+}
 
 .on-dark :focus-visible {
   outline-color: var(--color-lime);
@@ -148,7 +152,10 @@ html.lenis body {
     line-height: 1;
     letter-spacing: -0.01em;
     white-space: nowrap;
-    transition: color 0.45s var(--ease-out-expo), border-color 0.45s var(--ease-out-expo);
+    transition: color 0.45s var(--ease-out-expo), border-color 0.45s var(--ease-out-expo), scale 0.15s var(--ease-out-expo);
+  }
+  .btn:active {
+    scale: 0.97;
   }
   .btn-dot {
     position: relative;
@@ -264,11 +271,13 @@ html.lenis body {
 ::view-transition-new(site-header) {
   animation: none;
 }
+/* The new page wipes up over the old one, which drifts up and dims beneath it:
+   one continuous move instead of a crossfade. */
 ::view-transition-old(.page-out) {
-  animation: 260ms cubic-bezier(0.7, 0, 0.84, 0) both page-out;
+  animation: 900ms cubic-bezier(0.7, 0, 0.2, 1) both page-out;
 }
 ::view-transition-new(.page-in) {
-  animation: 620ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both page-in;
+  animation: 900ms cubic-bezier(0.7, 0, 0.2, 1) both page-in;
 }
 ::view-transition-group(.morph) {
   animation-duration: 650ms;
@@ -286,14 +295,18 @@ html.lenis body {
 }
 @keyframes page-out {
   to {
-    opacity: 0;
-    transform: translateY(-24px);
+    opacity: 0.35;
+    transform: translateY(-12vh) scale(0.96);
   }
 }
 @keyframes page-in {
   from {
-    opacity: 0;
-    transform: translateY(48px);
+    clip-path: inset(100% 0 0 0 round 2rem 2rem 0 0);
+    transform: translateY(8vh);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    transform: none;
   }
 }
 @keyframes via-blur {

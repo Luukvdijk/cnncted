@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { Button } from "@/components/Button";
+import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { StatusPage } from "@/components/StatusPage";
 import "./globals.css";
@@ -24,8 +25,24 @@ export default function GlobalNotFound() {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <header className="wrap flex h-20 items-center md:h-24">
-          <Logo href="/en" />
+        <header className="fixed inset-x-0 top-0 z-50">
+          <div className="wrap flex h-[72px] items-center justify-between md:h-[84px]">
+            <Logo href="/en" />
+            <nav aria-label="Main" className="flex items-center gap-6 md:gap-9">
+              {[
+                ["/en/work", "work"],
+                ["/en#services", "services"],
+                ["/en/about", "about"],
+              ].map(([href, label]) => (
+                <Link key={href} href={href} className="link-line hidden text-[1.05rem] font-semibold tracking-[-0.02em] sm:inline-block">
+                  {label}
+                </Link>
+              ))}
+              <Button href="/en/contact" variant="ink" className="text-[0.95rem]">
+                let&apos;s talk
+              </Button>
+            </nav>
+          </div>
         </header>
         <main id="main" tabIndex={-1} className="outline-none">
           <StatusPage

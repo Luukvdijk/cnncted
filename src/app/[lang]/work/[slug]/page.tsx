@@ -70,11 +70,11 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
       />
       <section className="pt-32 md:pt-44">
         <div className="wrap">
-          <Link href={`/${lang}/work`} className="link-line text-base font-semibold">
+          <Link href={`/${lang}/work`} className="link-line -my-3 inline-block py-3 text-base font-semibold">
             ← {l.back}
           </Link>
           <Reveal as="h1" immediate className="display mt-10 max-w-[12ch] md:mt-14">
-            {c.title}
+            <Highlight text={c.title} word={c.highlight} />
             <Dot />
           </Reveal>
           <FadeIn as="dl" className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-6 md:mt-16 md:grid-cols-4">
@@ -169,7 +169,6 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
         <div className="wrap">
           <Link
             href={`/${lang}/work/${next.slug}`}
-            data-cursor={t.work.view}
             className="group grid items-end gap-8 border-t-2 border-ink pt-8 md:grid-cols-12"
           >
             <div className="md:col-span-8">
@@ -203,5 +202,18 @@ function Fact({ term, value }: { term: string; value: string }) {
       <dt className="meta">{term}</dt>
       <dd className="mt-1 text-[1.05rem] font-semibold tracking-[-0.015em]">{value}</dd>
     </div>
+  );
+}
+
+/** Sets one word of a headline in the lime highlighter from the logo. */
+function Highlight({ text, word }: { text: string; word?: string }) {
+  const at = word ? text.indexOf(word) : -1;
+  if (!word || at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="rounded-[0.14em] bg-lime px-[0.08em] box-decoration-clone">{word}</span>
+      {text.slice(at + word.length)}
+    </>
   );
 }

@@ -6,6 +6,8 @@ export type Case = {
   slug: string;
   sector: string;
   title: string;
+  /** One word of the title, set in the lime highlighter on the case page. */
+  highlight?: string;
   summary: string;
   client: string;
   services: string[];
@@ -28,6 +30,7 @@ export type Service = {
 };
 
 export type Dictionary = {
+  consent: { text: string; accept: string; decline: string };
   pageMeta: { work: string; about: string; contact: string };
   meta: { title: string; description: string };
   nav: { work: string; services: string; about: string; contact: string; cta: string; menu: string; close: string; skip: string };
@@ -39,7 +42,7 @@ export type Dictionary = {
   numbers: { value: string; label: string; text: string }[];
   quote: { text: string; by: string };
   cta: { title: string; sub: string; primary: string; secondary: string };
-  footer: { tagline: string; site: string; contact: string; social: string; location: string; rights: string; top: string };
+  footer: { tagline: string; site: string; contact: string; social: string; location: string; rights: string; top: string; credit: string };
   workPage: { title: string; sub: string };
   casePage: { back: string; client: string; sector: string; services: string; year: string; challenge: string; approach: string; result: string; next: string };
   about: {
@@ -55,13 +58,13 @@ export type Dictionary = {
   contact: {
     title: string;
     sub: string;
-    fields: { name: string; company: string; email: string; phone: string; website: string; need: string; budget: string; timing: string; source: string; message: string; messagePlaceholder: string };
+    fields: { name: string; company: string; email: string; phone: string; website: string; need: string; budget: string; source: string; message: string; messagePlaceholder: string };
     needs: string[];
     budgets: string[];
-    timings: string[];
     sources: string[];
     send: string;
     sent: { title: string; text: string };
+    sourceThanks: string;
     privacy: string;
     sending: string;
     invalid: { name: string; email: string };
