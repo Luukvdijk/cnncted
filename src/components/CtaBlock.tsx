@@ -19,7 +19,7 @@ export function CtaBlock({ lang, t }: { lang: string; t: Dictionary["cta"] }) {
               <Button href={`/${lang}/contact`} variant="ink">
                 {t.primary}
               </Button>
-              <Button href={site.calendly} variant="line" external>
+              <Button href={`/${lang}/contact#book`} variant="line">
                 {t.secondary}
               </Button>
             </div>

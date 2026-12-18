@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { Dot } from "@/components/Dot";
 import { site, type Dictionary } from "@/content";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { afterLoader } from "@/lib/loader";
 
 export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
   const root = useRef<HTMLElement>(null);
@@ -27,13 +28,18 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
       }
 
       // Entrance: headline lines rise, then copy and reel follow.
-      const intro = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.15 });
+      // Waits for the first-visit loader, overlapping its exit wipe a little.
+      const intro = gsap.timeline({ defaults: { ease: "expo.out" }, paused: true });
       intro
         .fromTo("[data-hero-line]", { yPercent: 115, autoAlpha: 1 }, { yPercent: 0, duration: 1.4, stagger: 0.09 })
         .fromTo("[data-hero-in]", { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08 }, "-=1.05");
 
       // The rotating word: slide out, slide in, the lime box resizes to fit.
-      const cycle = gsap.timeline({ repeat: -1, delay: 2.6 });
+      const cycle = gsap.timeline({ repeat: -1, paused: true });
+      const stopWaiting = afterLoader(() => {
+        intro.delay(0.15).play();
+        gsap.delayedCall(2.6, () => cycle.play());
+      });
       words.forEach((word, i) => {
         const next = words[(i + 1) % words.length];
         cycle
@@ -56,7 +62,10 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
       gsap.fromTo("[data-reel] video", { scale: 1.2 }, { scale: 1, ease: "none", scrollTrigger: scroll });
 
       window.addEventListener("resize", fit);
-      return () => window.removeEventListener("resize", fit);
+      return () => {
+        stopWaiting();
+        window.removeEventListener("resize", fit);
+      };
     },
     { scope: root },
   );

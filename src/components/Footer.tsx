@@ -23,7 +23,7 @@ export function Footer({ lang, t }: { lang: string; t: Dictionary }) {
 
         <FooterCol title={f.contact} className="md:col-span-2">
           <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
-          <FooterLink href={site.calendly} external>
+          <FooterLink href={`/${lang}/contact#book`}>
             {t.cta.secondary}
           </FooterLink>
           <span className="text-paper/60">{f.location}</span>

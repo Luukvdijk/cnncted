@@ -238,6 +238,42 @@ html.lenis body {
   color: rgb(255 255 255 / 0.6);
 }
 
+/* First-visit loader (src/components/Loader.tsx). It wipes up like the page transition. */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--color-lime);
+  color: var(--color-ink);
+  visibility: hidden;
+  pointer-events: none;
+}
+#loader[data-state="loading"] {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  /* Safety net: gone after 3.2 s even if the script never finishes. */
+  animation: loader-fallback 0.9s cubic-bezier(0.7, 0, 0.2, 1) 3.2s forwards;
+}
+#loader[data-state="done"] {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.9s;
+  visibility: hidden;
+}
+@keyframes loader-fallback {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+.loader-dot {
+  animation: loader-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes loader-pulse {
+  to {
+    scale: 1.35;
+  }
+}
+
 /* Above-the-fold fade: CSS only, so the text paints before the JS arrives. */
 .fade-now {
   animation: fade-now 1.3s var(--ease-out-expo) both;

@@ -70,6 +70,7 @@ export type Dictionary = {
     invalid: { name: string; email: string };
     error: string;
     mailto: { title: string; text: string; button: string };
+    book: { title: string; text: string; load: string; frameTitle: string; fallback: string; fallbackLink: string };
     details: { email: string; call: string; callLabel: string; location: string; reply: string; replyValue: string };
   };
   cases: Case[];

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
+import { Booking } from "@/components/Booking";
 import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
 import { Dot } from "@/components/Dot";
@@ -47,7 +48,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                   </a>
                 </Detail>
                 <Detail term={c.details.call}>
-                  <Button href={site.calendly} variant="lime" external className="mt-2">
+                  <Button href="#book" variant="lime" className="mt-2">
                     {c.details.callLabel}
                   </Button>
                 </Detail>
@@ -64,6 +65,16 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                   </span>
                 </Detail>
               </dl>
+            </FadeIn>
+          </div>
+
+          <div id="book" className="mt-28 scroll-mt-28 md:mt-40">
+            <Reveal as="h2" className="h2">
+              {c.book.title}
+              <Dot />
+            </Reveal>
+            <FadeIn className="mt-10 md:mt-14">
+              <Booking t={c.book} />
             </FadeIn>
           </div>
         </div>

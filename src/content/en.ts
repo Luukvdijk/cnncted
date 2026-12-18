@@ -206,6 +206,14 @@ export const en: Dictionary = {
       text: "Your message is ready in your email app, addressed to us. Hit send there and we'll reply within one business day.",
       button: "open the email again",
     },
+    book: {
+      title: "or pick a time",
+      text: "A short video call with us. Choose a slot that suits you, right here on the page.",
+      load: "show available times",
+      frameTitle: "Book a call with Cnncted",
+      fallback: "Calendar not loading?",
+      fallbackLink: "Open it on Calendly",
+    },
     details: {
       email: "Email",
       call: "Prefer to talk?",

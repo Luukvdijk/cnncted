@@ -23,9 +23,9 @@ export function Button({
     </>
   );
 
-  if (external) {
+  if (external || href.startsWith("#")) {
     return (
-      <a href={href} className={classes} target="_blank" rel="noopener noreferrer">
+      <a href={href} className={classes} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {inner}
       </a>
     );

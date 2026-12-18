@@ -7,6 +7,7 @@ import { getDictionary, isLocale, locales, site } from "@/content";
 import { jsonLd, pageMeta, SITE_URL } from "@/lib/seo";
 import { ServiceWorker } from "@/components/ServiceWorker";
 import { Analytics } from "@/components/Analytics";
+import { Loader } from "@/components/Loader";
 import "../globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -81,6 +82,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         />
       </head>
       <body>
+        <Loader />
         <a href="#main" className="skip-link">
           {t.nav.skip}
         </a>
