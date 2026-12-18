@@ -25,7 +25,7 @@ export function Button({
 
   if (external) {
     return (
-      <a href={href} className={classes} target="_blank" rel="noreferrer">
+      <a href={href} className={classes} target="_blank" rel="noopener noreferrer">
         {inner}
       </a>
     );

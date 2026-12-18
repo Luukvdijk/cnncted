@@ -51,6 +51,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
                   viewLabel={t.work.view}
                   sizes="(min-width: 768px) 55vw, 100vw"
                   mediaClassName={l.media}
+                  heading="h2"
                 />
               </FadeIn>
             );

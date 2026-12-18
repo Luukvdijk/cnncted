@@ -31,11 +31,15 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
         <Field label={t.fields.name} name="name" autoComplete="name" required />
         <Field label={t.fields.company} name="company" autoComplete="organization" />
         <Field label={t.fields.email} name="email" type="email" autoComplete="email" required />
-        <Field label={t.fields.website} name="website" />
+        <Field label={t.fields.phone} name="phone" type="tel" autoComplete="tel" />
+        <div className="sm:col-span-2">
+          <Field label={t.fields.website} name="website" />
+        </div>
       </div>
 
       <Choices legend={t.fields.need} name="need" options={t.needs} type="checkbox" />
       <Choices legend={t.fields.budget} name="budget" options={t.budgets} type="radio" />
+      <Choices legend={t.fields.timing} name="timing" options={t.timings} type="radio" />
 
       <div className="grid gap-2">
         <label htmlFor="contact-message" className="meta text-base">
@@ -49,6 +53,8 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
           className="resize-none border-b-2 border-ink bg-transparent pb-3 text-[1.3rem] font-medium tracking-[-0.02em] outline-none placeholder:text-grey/60 focus:border-lime-deep"
         />
       </div>
+
+      <Choices legend={t.fields.source} name="source" options={t.sources} type="radio" />
 
       <div className="flex flex-wrap items-center gap-5">
         <button type="submit" className="btn btn-ink text-lg">

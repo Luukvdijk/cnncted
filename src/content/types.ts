@@ -29,7 +29,7 @@ export type Service = {
 
 export type Dictionary = {
   meta: { title: string; description: string };
-  nav: { work: string; services: string; about: string; contact: string; cta: string; menu: string; close: string };
+  nav: { work: string; services: string; about: string; contact: string; cta: string; menu: string; close: string; skip: string };
   hero: { before: string; words: string[]; sub: string; primary: string; secondary: string; reel: string };
   statement: string;
   work: { title: string; sub: string; all: string; view: string; more: string };
@@ -54,9 +54,11 @@ export type Dictionary = {
   contact: {
     title: string;
     sub: string;
-    fields: { name: string; company: string; email: string; website: string; need: string; budget: string; message: string; messagePlaceholder: string };
+    fields: { name: string; company: string; email: string; phone: string; website: string; need: string; budget: string; timing: string; source: string; message: string; messagePlaceholder: string };
     needs: string[];
     budgets: string[];
+    timings: string[];
+    sources: string[];
     send: string;
     sent: { title: string; text: string };
     concept: string;

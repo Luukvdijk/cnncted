@@ -45,6 +45,24 @@ body {
   outline-color: var(--color-lime);
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.8em 1.3em;
+  font-weight: 650;
+  translate: 0 -160%;
+  transition: translate 0.45s var(--ease-out-expo);
+}
+.skip-link:focus-visible {
+  translate: 0 0;
+  outline-color: var(--color-lime);
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {

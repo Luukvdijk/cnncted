@@ -53,10 +53,10 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                 <Detail term={c.details.reply}>{c.details.replyValue}</Detail>
                 <Detail term={t.footer.social}>
                   <span className="flex gap-5">
-                    <a href={site.instagram} target="_blank" rel="noreferrer" className="link-line">
+                    <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="link-line">
                       Instagram
                     </a>
-                    <a href={site.linkedin} target="_blank" rel="noreferrer" className="link-line">
+                    <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="link-line">
                       LinkedIn
                     </a>
                   </span>

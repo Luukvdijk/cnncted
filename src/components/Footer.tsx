@@ -50,7 +50,7 @@ export function Footer({ lang, t }: { lang: string; t: Dictionary }) {
           <span>
             © {year} {f.rights}
           </span>
-          <a href="#top" className="link-line text-paper">
+          <a href="#top" className="link-line -my-2 inline-block py-2 text-paper">
             {f.top} ↑
           </a>
         </div>
@@ -71,7 +71,7 @@ function FooterCol({ title, className = "", children }: { title: string; classNa
 function FooterLink({ href, external, children }: { href: string; external?: boolean; children: React.ReactNode }) {
   if (external || href.startsWith("mailto:")) {
     return (
-      <a href={href} className="link-line" {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+      <a href={href} className="link-line" {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {children}
       </a>
     );

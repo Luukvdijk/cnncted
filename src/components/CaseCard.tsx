@@ -15,6 +15,7 @@ export function CaseCard({
   mediaClassName = "aspect-[4/5]",
   titleClassName = "",
   className = "",
+  heading: Heading = "h3",
 }: {
   c: Case;
   lang: string;
@@ -23,6 +24,7 @@ export function CaseCard({
   mediaClassName?: string;
   titleClassName?: string;
   className?: string;
+  heading?: "h2" | "h3";
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const cover = c.cover.type === "video" ? c.cover.poster : c.cover.src;
@@ -62,10 +64,10 @@ export function CaseCard({
           </span>
         </div>
       </ViewTransition>
-      <h3 className={`h3 mt-5 ${titleClassName}`}>
+      <Heading className={`h3 mt-5 ${titleClassName}`}>
         {c.title}
         <Dot />
-      </h3>
+      </Heading>
       <p className="meta mt-2 max-w-md">{c.summary}</p>
     </Link>
   );

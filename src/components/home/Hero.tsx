@@ -89,6 +89,8 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
             <span className="split-line block">
               <span data-hero-line className="block">
                 {t.before.split(" ").slice(3).join(" ")}{" "}
+                {/* Phones: the rotating word gets its own line, so a longer word never reflows the page. */}
+                <br className="md:hidden" />
                 <span
                   ref={box}
                   className="relative inline-block h-[0.98em] translate-y-[0.06em] overflow-hidden rounded-[0.14em] bg-lime align-bottom"
@@ -126,8 +128,19 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
         </div>
       </div>
 
-      <div data-hero-in className="mt-16 md:mt-24">
-        <div data-reel className="relative h-[72svh] overflow-hidden bg-ink md:h-auto md:aspect-video md:max-h-[100svh] md:w-full">
+      <div className="mt-16 md:mt-24">
+        <div data-reel className="relative aspect-[4/5] overflow-hidden bg-ink md:aspect-video md:max-h-[100svh] md:w-full">
+          {/* The poster as a real image: it paints first, long before the reel's first frame. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={site.showreel.poster}
+            alt=""
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
           <video
             ref={video}
             src={site.showreel.src}
@@ -139,7 +152,7 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             aria-label={t.reel}
-            className="h-full w-full object-cover"
+            className="relative h-full w-full object-cover"
           />
           <button
             type="button"
