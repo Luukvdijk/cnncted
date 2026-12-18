@@ -37,7 +37,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 3px solid var(--color-ink);
   outline-offset: 3px;
 }
 
@@ -48,18 +48,18 @@ body {
 .skip-link {
   position: fixed;
   top: 0.75rem;
-  left: 0.75rem;
+  left: 50%;
   z-index: 100;
   border-radius: 999px;
   background: var(--color-ink);
   color: var(--color-paper);
   padding: 0.8em 1.3em;
   font-weight: 650;
-  translate: 0 -160%;
+  translate: -50% -160%;
   transition: translate 0.45s var(--ease-out-expo);
 }
 .skip-link:focus-visible {
-  translate: 0 0;
+  translate: -50% 0;
   outline-color: var(--color-lime);
 }
 
@@ -231,6 +231,17 @@ html.lenis body {
   color: rgb(255 255 255 / 0.6);
 }
 
+/* Above-the-fold fade: CSS only, so the text paints before the JS arrives. */
+.fade-now {
+  animation: fade-now 1.3s var(--ease-out-expo) both;
+}
+@keyframes fade-now {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+  }
+}
+
 /* Split text lines are clipped so words can rise into view. The padding keeps
    descenders (g, y, p) inside the clip at tight line heights. */
 .split-line {
@@ -257,7 +268,7 @@ html.lenis body {
   animation: 260ms cubic-bezier(0.7, 0, 0.84, 0) both page-out;
 }
 ::view-transition-new(.page-in) {
-  animation: 620ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both page-in;
+  animation: 620ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both page-in;
 }
 ::view-transition-group(.morph) {
   animation-duration: 650ms;
@@ -297,6 +308,9 @@ html.lenis body {
   ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
+  }
+  .fade-now {
+    animation: none;
   }
   .btn-dot::before {
     transition: none;

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You're offline | Cnncted</title>
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --ink:#0e0e10; --lime:#d6ff3f; --lime-deep:#bfe800; --grey:#5f625b; }
+  * { box-sizing: border-box; margin: 0; }
+  html { background:#fff; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  body { font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; font-size:1.0625rem; line-height:1.55; }
+  .wrap { max-width:1680px; margin:0 auto; padding:0 clamp(1rem,4vw,3.5rem); }
+  header { height:6rem; display:flex; align-items:center; }
+  .logo { display:inline-flex; align-items:center; gap:.6rem; font-weight:800; font-size:1.6rem; letter-spacing:-.06em; color:var(--ink); text-decoration:none; }
+  .logo img { width:40px; height:40px; border-radius:999px; }
+  main { min-height:calc(100svh - 6rem); display:grid; align-content:center; gap:2.5rem; padding-bottom:6rem; }
+  .code { font-weight:800; font-size:clamp(5rem,22vw,22rem); line-height:.8; letter-spacing:-.07em; }
+  .code span { display:inline-block; background:var(--lime); border-radius:.12em; padding:0 .08em .06em; }
+  h1 { font-weight:800; font-size:clamp(2.5rem,6.6vw,7rem); line-height:.9; letter-spacing:-.052em; max-width:13ch; }
+  h1 i { display:inline-block; width:.19em; height:.19em; margin-left:.05em; border-radius:999px; background:var(--lime-deep); }
+  p { font-size:clamp(1.15rem,1.55vw,1.45rem); line-height:1.38; color:var(--grey); max-width:32rem; }
+  button { font:inherit; font-weight:650; border:0; border-radius:999px; padding:.95em 1.45em; background:var(--ink); color:#fff; cursor:pointer; justify-self:start; display:inline-flex; gap:.7em; align-items:center; }
+  button::before { content:""; width:.5em; height:.5em; border-radius:999px; background:var(--lime); }
+  button:hover, button:focus-visible { background:var(--lime); color:var(--ink); }
+  button:hover::before, button:focus-visible::before { background:var(--ink); }
+  :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+</style>
+</head>
+<body>
+  <header class="wrap"><a class="logo" href="/en"><img src="/media/logo-mark.png" alt="">cnncted</a></header>
+  <main class="wrap">
+    <p class="code" aria-hidden="true"><span>off</span></p>
+    <h1>no connection right now<i aria-hidden="true"></i></h1>
+    <p>Your device is offline, so this page can't load. Check your wifi or signal and try again. We'll be right here.</p>
+    <button type="button" onclick="location.reload()">try again</button>
+  </main>
+</body>
+</html>

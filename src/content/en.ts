@@ -18,6 +18,11 @@ const vid = (name: string, alt: string): Media => ({
 });
 
 export const en: Dictionary = {
+  pageMeta: {
+    work: "Hospitality, sport, lifestyle and events: photo and video campaigns by Cnncted, shot by our own crew in Amsterdam and beyond.",
+    about: "Meet Cnncted: a small, hands-on creative marketing team from Amsterdam that plans the shoot, holds the camera and reads the numbers.",
+    contact: "Start a project with Cnncted. Tell us about your brand and what you need, or book a call. We reply within one business day.",
+  },
   meta: {
     title: "Cnncted | Creative marketing agency, Amsterdam",
     description:
@@ -187,7 +192,15 @@ export const en: Dictionary = {
     sources: ["Instagram", "LinkedIn", "Google", "Recommendation", "Saw your work at an event", "Other"],
     send: "send message",
     sent: { title: "message received", text: "Thanks. We'll get back to you within one business day." },
-    concept: "Concept: this form doesn't send anything yet.",
+    privacy: "We only use your details to reply to you.",
+    sending: "sending",
+    invalid: { name: "Tell us your name.", email: "That email address doesn't look right." },
+    error: "Something went wrong on our side and your message didn't go out. Your answers are still here, so try again, or email us directly at info@cnnctedmedia.com.",
+    mailto: {
+      title: "almost there",
+      text: "Your message is ready in your email app, addressed to us. Hit send there and we'll reply within one business day.",
+      button: "open the email again",
+    },
     details: {
       email: "Email",
       call: "Prefer to talk?",

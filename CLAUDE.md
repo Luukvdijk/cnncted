@@ -12,5 +12,8 @@ Concept website for Cnncted, a creative marketing agency from Amsterdam (owner F
 - Page transitions use React `<ViewTransition>` (`PageShell`), work card covers morph into the case hero (`case-<slug>` names).
 - Visual system: white base, ink `#0e0e10`, lime `#d6ff3f` from the logo dot, Schibsted Grotesk, lowercase headings that end in the lime dot (`<Dot />`). No eyebrow labels.
 - In a hidden browser pane requestAnimationFrame does not run, so GSAP never ticks. In dev, `gsap` is on `window`: `setInterval(() => gsap.ticker.tick(), 30)` drives it for testing.
-- Concept only: `robots` is noindex in `src/app/[lang]/layout.tsx`; the contact form shows a thank-you state and sends nothing.
+- Still a preview: `robots` is noindex in `src/app/[lang]/layout.tsx` and `SITE_URL` in `src/lib/seo.ts` points at cnncted.luukvandijk.com. At launch on cnnctedmedia.com change both, then regenerate `public/og/*.png` (awwwards `og.mjs`, one per page).
+- Contact form: server action `src/app/[lang]/contact/actions.ts` sends through Resend when `RESEND_API_KEY` is set (`CONTACT_TO` defaults to info@cnnctedmedia.com, `CONTACT_FROM` to website@luukvandijk.com). Without a key it opens a prefilled email to info@ instead.
+- SEO/AEO: per-page metadata via `pageMeta()` in `src/lib/seo.ts`, JSON-LD in the layout (Organization, WebSite) and case pages (CreativeWork, BreadcrumbList), `public/llms.txt`, sitemap, robots, manifest, favicon.
+- Error states: `src/app/global-not-found.tsx`, `[lang]/not-found.tsx`, `[lang]/error.tsx`, `global-error.tsx`, and an offline page (`public/offline.html`, served by `public/sw.js`).
 - No em-dashes or en-dashes anywhere.

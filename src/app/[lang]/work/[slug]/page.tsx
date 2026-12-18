@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { jsonLd, pageMeta, SITE_URL } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,7 +21,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
   const { lang, slug } = await params;
   if (!isLocale(lang)) return {};
   const c = getDictionary(lang).cases.find((x) => x.slug === slug);
-  return c ? { title: c.sector, description: c.summary } : {};
+  return c
+    ? pageMeta({ path: `/${lang}/work/${c.slug}`, title: `${c.title} (${c.sector})`, description: c.summary, image: `/og/work-${c.slug}.png` })
+    : {};
 }
 
 export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug]">) {
@@ -36,6 +39,35 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
 
   return (
     <PageShell lang={lang}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CreativeWork",
+              name: c.title,
+              headline: c.title,
+              abstract: c.summary,
+              description: `${c.challenge} ${c.approach} ${c.result}`,
+              genre: c.sector,
+              keywords: c.services.join(", "),
+              dateCreated: c.year.slice(0, 4),
+              image: `${SITE_URL}${cover}`,
+              url: `${SITE_URL}/${lang}/work/${c.slug}`,
+              creator: { "@id": `${SITE_URL}/#org` },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/${lang}` },
+                { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/${lang}/work` },
+                { "@type": "ListItem", position: 3, name: c.title, item: `${SITE_URL}/${lang}/work/${c.slug}` },
+              ],
+            },
+          ],
+        })}
+      />
       <section className="pt-32 md:pt-44">
         <div className="wrap">
           <Link href={`/${lang}/work`} className="link-line text-base font-semibold">

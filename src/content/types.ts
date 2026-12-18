@@ -28,6 +28,7 @@ export type Service = {
 };
 
 export type Dictionary = {
+  pageMeta: { work: string; about: string; contact: string };
   meta: { title: string; description: string };
   nav: { work: string; services: string; about: string; contact: string; cta: string; menu: string; close: string; skip: string };
   hero: { before: string; words: string[]; sub: string; primary: string; secondary: string; reel: string };
@@ -61,7 +62,11 @@ export type Dictionary = {
     sources: string[];
     send: string;
     sent: { title: string; text: string };
-    concept: string;
+    privacy: string;
+    sending: string;
+    invalid: { name: string; email: string };
+    error: string;
+    mailto: { title: string; text: string; button: string };
     details: { email: string; call: string; callLabel: string; location: string; reply: string; replyValue: string };
   };
   cases: Case[];

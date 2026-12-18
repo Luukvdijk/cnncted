@@ -16,6 +16,7 @@ export function CaseCard({
   titleClassName = "",
   className = "",
   heading: Heading = "h3",
+  priority = false,
 }: {
   c: Case;
   lang: string;
@@ -25,6 +26,7 @@ export function CaseCard({
   titleClassName?: string;
   className?: string;
   heading?: "h2" | "h3";
+  priority?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const cover = c.cover.type === "video" ? c.cover.poster : c.cover.src;
@@ -44,6 +46,7 @@ export function CaseCard({
             alt={c.cover.alt}
             fill
             sizes={sizes}
+            priority={priority}
             className="object-cover transition-[scale] duration-[1400ms] ease-(--ease-out-expo) group-hover:scale-[1.05]"
           />
           {c.hoverVideo && (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { CaseCard } from "@/components/CaseCard";
 import { CtaBlock } from "@/components/CtaBlock";
@@ -11,7 +12,8 @@ import { getDictionary, isLocale } from "@/content";
 export async function generateMetadata({ params }: PageProps<"/[lang]/work">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  return { title: getDictionary(lang).nav.work };
+  const t = getDictionary(lang);
+  return pageMeta({ path: `/${lang}/work`, title: t.nav.work, description: t.pageMeta.work, image: "/og/work.png" });
 }
 
 // Alternating wide and narrow tiles, the narrow ones dropped a little lower.
@@ -35,7 +37,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
             {t.workPage.title}
             <Dot />
           </Reveal>
-          <FadeIn className="lead text-grey md:col-span-5">{t.workPage.sub}</FadeIn>
+          <FadeIn immediate delay={0.3} className="lead text-grey md:col-span-5">{t.workPage.sub}</FadeIn>
         </div>
       </section>
 
@@ -44,7 +46,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
           {t.cases.map((c, i) => {
             const l = layout[i % layout.length];
             return (
-              <FadeIn key={c.slug} className={`${l.col} ${l.offset}`}>
+              <FadeIn key={c.slug} immediate={i === 0} delay={i === 0 ? 0.4 : 0} className={`${l.col} ${l.offset}`}>
                 <CaseCard
                   c={c}
                   lang={lang}
@@ -52,6 +54,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
                   sizes="(min-width: 768px) 55vw, 100vw"
                   mediaClassName={l.media}
                   heading="h2"
+                  priority={i === 0}
                 />
               </FadeIn>
             );

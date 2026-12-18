@@ -15,27 +15,38 @@ export function Cursor() {
     const x = gsap.quickTo(el, "x", { duration: 0.45, ease: "power3.out" });
     const y = gsap.quickTo(el, "y", { duration: 0.45, ease: "power3.out" });
     let active = false;
+    let px = -1;
+    let py = -1;
 
-    const onMove = (e: PointerEvent) => {
-      x(e.clientX);
-      y(e.clientY);
-      const target = (e.target as Element | null)?.closest?.("[data-cursor]");
-      const next = target?.getAttribute("data-cursor") ?? "";
+    // Show the bubble only while the pointer is over a [data-cursor] target.
+    const check = (under: Element | null) => {
+      const next = under?.closest?.("[data-cursor]")?.getAttribute("data-cursor") ?? "";
       if (!!next !== active) {
         active = !!next;
-        gsap.to(el, { scale: active ? 1 : 0, duration: 0.5, ease: "expo.out", overwrite: "auto" });
+        gsap.to(el, { scale: active ? 1 : 0, duration: active ? 0.5 : 0.3, ease: "expo.out", overwrite: "auto" });
       }
       if (next) setLabel(next);
     };
+    const onMove = (e: PointerEvent) => {
+      px = e.clientX;
+      py = e.clientY;
+      x(px);
+      y(py);
+      check(e.target as Element | null);
+    };
+    // Scrolling moves the page under a still pointer: look again at what is under it.
+    const onScroll = () => px >= 0 && check(document.elementFromPoint(px, py));
     const onLeave = () => {
       active = false;
       gsap.to(el, { scale: 0, duration: 0.3 });
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, []);

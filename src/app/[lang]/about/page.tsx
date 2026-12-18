@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CtaBlock } from "@/components/CtaBlock";
@@ -12,7 +13,8 @@ import { getDictionary, isLocale } from "@/content";
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  return { title: getDictionary(lang).nav.about };
+  const t = getDictionary(lang);
+  return pageMeta({ path: `/${lang}/about`, title: t.nav.about, description: t.pageMeta.about, image: "/og/about.png" });
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
@@ -29,7 +31,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             {a.title}
             <Dot />
           </Reveal>
-          <FadeIn as="p" delay={0.3} className="lead mt-12 max-w-2xl text-grey md:mt-16 md:ml-[41.6%]">
+          <FadeIn as="p" immediate delay={0.3} className="lead mt-12 max-w-2xl text-grey md:mt-16 md:ml-[41.6%]">
             {a.intro}
           </FadeIn>
         </div>
@@ -37,8 +39,8 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
       <section className="py-20 md:py-32">
         <div className="wrap grid gap-5 md:grid-cols-12 md:gap-6">
-          <FadeIn className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem] md:col-span-7">
-            <Image src="/media/sport-squad.jpg" alt="Players sitting together on the pitch between drills" fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
+          <FadeIn immediate delay={0.4} className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem] md:col-span-7">
+            <Image src="/media/sport-squad.jpg" alt="Players sitting together on the pitch between drills" fill sizes="(min-width: 768px) 58vw, 100vw" priority className="object-cover" />
           </FadeIn>
           <FadeIn delay={0.1} className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] md:col-span-5 md:mt-32">
             <Image src="/media/hospitality-sparkler.jpg" alt="Bottle service with a sparkler at a bar" fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />

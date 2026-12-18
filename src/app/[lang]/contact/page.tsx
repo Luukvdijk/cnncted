@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
@@ -11,7 +12,8 @@ import { getDictionary, isLocale, site } from "@/content";
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  return { title: getDictionary(lang).nav.contact };
+  const t = getDictionary(lang);
+  return pageMeta({ path: `/${lang}/contact`, title: t.nav.contact, description: t.pageMeta.contact, image: "/og/contact.png" });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
@@ -28,16 +30,16 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
             {c.title}
             <Dot />
           </Reveal>
-          <FadeIn as="p" delay={0.3} className="lead mt-10 max-w-xl text-grey">
+          <FadeIn as="p" immediate delay={0.3} className="lead mt-10 max-w-xl text-grey">
             {c.sub}
           </FadeIn>
 
           <div className="mt-16 grid gap-16 md:mt-24 lg:grid-cols-12 lg:gap-8">
-            <FadeIn delay={0.4} className="lg:col-span-7">
+            <FadeIn immediate delay={0.4} className="lg:col-span-7">
               <ContactForm t={c} />
             </FadeIn>
 
-            <FadeIn as="aside" delay={0.5} className="lg:col-span-4 lg:col-start-9">
+            <FadeIn as="aside" immediate delay={0.5} className="lg:col-span-4 lg:col-start-9">
               <dl className="grid gap-0 lg:sticky lg:top-32">
                 <Detail term={c.details.email}>
                   <a href={`mailto:${site.email}`} className="link-line">
