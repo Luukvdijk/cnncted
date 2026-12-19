@@ -21,6 +21,31 @@ function escape(value: string) {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
+/**
+ * Checks the Cloudflare Turnstile token when both keys are set. A clear "no" from Cloudflare blocks
+ * the message; if Cloudflare can't be reached the message still goes out, so no lead is lost.
+ */
+async function humanCheck(form: FormData) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret || !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) return true;
+  const token = text(form, "cf-turnstile-response", 2048);
+  if (!token) return false;
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ secret, response: token }),
+      signal: AbortSignal.timeout(5_000),
+    });
+    const out = (await res.json()) as { success?: boolean; "error-codes"?: string[] };
+    if (!out.success) console.warn("Contact form: Turnstile rejected", out["error-codes"]);
+    return !!out.success;
+  } catch (err) {
+    console.error("Contact form: Turnstile unreachable, letting the message through", err);
+    return true;
+  }
+}
+
 /** Sends the contact form through Resend. Without a key it hands the visitor a ready mail draft instead. */
 export async function sendContact(_prev: ContactState, form: FormData): Promise<ContactState> {
   // Honeypot: real visitors never see or fill this field.
@@ -41,6 +66,7 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
   if (!data.name) invalid.push("name");
   if (!EMAIL.test(data.email)) invalid.push("email");
   if (invalid.length) return { status: "invalid", fields: invalid };
+  if (!(await humanCheck(form))) return { status: "error" };
 
   const rows: [string, string][] = [
     ["Name", data.name],

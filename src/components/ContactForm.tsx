@@ -8,6 +8,18 @@ import { track } from "@/lib/track";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type Errors = Partial<Record<"name" | "email", string>>;
 
+const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  reset: (id: string) => void;
+  remove: (id: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
 export function ContactForm({ t }: { t: Dictionary["contact"] }) {
   const [state, send, pending] = useActionState<ContactState, FormData>(sendContact, { status: "idle" });
   const result = useRef<HTMLDivElement>(null);
@@ -141,6 +153,8 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
         />
       </div>
 
+      {TURNSTILE_KEY && <Turnstile siteKey={TURNSTILE_KEY} resetOn={state} />}
+
       {state.status === "error" && (
         <div ref={result} tabIndex={-1} role="alert" className="rounded-[1rem] border-2 border-ink p-5 font-semibold outline-none">
           {t.error}
@@ -244,6 +258,56 @@ function Choices({
       </div>
     </fieldset>
   );
+}
+
+/**
+ * Cloudflare Turnstile bot check. Invisible unless Cloudflare wants an extra click; it puts its
+ * token in a hidden `cf-turnstile-response` input inside the form. Tokens are single use, so the
+ * widget resets whenever the server answers without sending.
+ */
+function Turnstile({ siteKey, resetOn }: { siteKey: string; resetOn: ContactState }) {
+  const box = useRef<HTMLDivElement>(null);
+  const widget = useRef<string | null>(null);
+  // Out of the layout (no empty grid row) until Cloudflare actually shows a check.
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const mount = () => {
+      if (cancelled || !box.current || !window.turnstile || widget.current) return;
+      widget.current = window.turnstile.render(box.current, {
+        sitekey: siteKey,
+        appearance: "interaction-only",
+        theme: "light",
+        action: "contact",
+        "before-interactive-callback": () => setShown(true),
+        "after-interactive-callback": () => setShown(false),
+      });
+    };
+    if (window.turnstile) mount();
+    else {
+      const src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      let script = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
+      if (!script) {
+        script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        document.head.appendChild(script);
+      }
+      script.addEventListener("load", mount);
+    }
+    return () => {
+      cancelled = true;
+      if (widget.current) window.turnstile?.remove(widget.current);
+      widget.current = null;
+    };
+  }, [siteKey]);
+
+  useEffect(() => {
+    if (widget.current && (resetOn.status === "invalid" || resetOn.status === "error")) window.turnstile?.reset(widget.current);
+  }, [resetOn]);
+
+  return <div ref={box} className={shown ? "" : "absolute h-0 w-0 overflow-hidden"} />;
 }
 
 /** "How did you find us?" after sending: the answer goes to analytics, not into the email. */
