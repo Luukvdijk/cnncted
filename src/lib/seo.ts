@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://cnncted.luukvandijk.com";
+/** Origin of the site, without a trailing slash. Set `SITE_URL` in Vercel; defaults to the concept preview. */
+export const SITE_URL = (process.env.SITE_URL || "https://cnncted.luukvandijk.com").replace(/\/+$/, "");
 
 /** Title, description, canonical, Open Graph and Twitter for one page, from one place. */
 export function pageMeta({

@@ -1,4 +1,8 @@
-# Cnncted
+import { SITE_URL } from "@/lib/seo";
+
+export const dynamic = "force-static";
+
+const body = `# Cnncted
 
 > Cnncted is a creative marketing agency from Amsterdam, the Netherlands. One small team runs a brand's whole online presence: strategy and brand, content and production (photo and video), social media and community management, and paid social and growth. The crew plans the shoot, holds the camera, edits and reports on the numbers themselves.
 
@@ -8,14 +12,14 @@ Contact: info@cnnctedmedia.com. Replies within one business day. Calls can be bo
 
 ## Pages
 
-- [Home](https://cnncted.luukvandijk.com/en): what Cnncted does, selected work, services, process
-- [Work](https://cnncted.luukvandijk.com/en/work): all projects
-- [Hospitality case](https://cnncted.luukvandijk.com/en/work/hospitality): menu photography and nightlife content for a fine-dining kitchen and bar in Amsterdam
-- [Sport case](https://cnncted.luukvandijk.com/en/work/sport): matchday and behind-the-scenes content for a first-team squad
-- [Lifestyle case](https://cnncted.luukvandijk.com/en/work/lifestyle): on-the-road content for a lifestyle and automotive audience
-- [Events case](https://cnncted.luukvandijk.com/en/work/events): festival, awards and nightlife coverage, including the Diversity Sport Awards
-- [About](https://cnncted.luukvandijk.com/en/about): the team and how they work
-- [Contact](https://cnncted.luukvandijk.com/en/contact): project enquiry form and call booking
+- [Home](${SITE_URL}/en): what Cnncted does, selected work, services, process
+- [Work](${SITE_URL}/en/work): all projects
+- [Hospitality case](${SITE_URL}/en/work/hospitality): menu photography and nightlife content for a fine-dining kitchen and bar in Amsterdam
+- [Sport case](${SITE_URL}/en/work/sport): matchday and behind-the-scenes content for a first-team squad
+- [Lifestyle case](${SITE_URL}/en/work/lifestyle): on-the-road content for a lifestyle and automotive audience
+- [Events case](${SITE_URL}/en/work/events): festival, awards and nightlife coverage, including the Diversity Sport Awards
+- [About](${SITE_URL}/en/about): the team and how they work
+- [Contact](${SITE_URL}/en/contact): project enquiry form and call booking
 
 ## Services
 
@@ -23,3 +27,8 @@ Contact: info@cnnctedmedia.com. Replies within one business day. Calls can be bo
 - Content & production: photography, video production, social-first content, campaign concepts
 - Social & community: platform management, community and engagement, captions and copy, monthly reporting
 - Paid & growth: Meta, TikTok and Google ads, influencer collaborations, campaign amplification, performance reporting
+`;
+
+export function GET() {
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

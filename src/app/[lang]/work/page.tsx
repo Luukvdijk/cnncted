@@ -19,9 +19,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work">): P
 // Alternating wide and narrow tiles, the narrow ones dropped a little lower.
 const layout = [
   { col: "md:col-span-7", media: "aspect-[4/5] md:aspect-[5/6]", offset: "" },
-  { col: "md:col-span-5", media: "aspect-[4/5]", offset: "md:mt-48" },
-  { col: "md:col-span-5", media: "aspect-[4/5] md:aspect-[4/5]", offset: "md:mt-24" },
-  { col: "md:col-span-7", media: "aspect-[3/2]", offset: "md:mt-72" },
+  { col: "md:col-span-5", media: "aspect-[4/5]", offset: "md:mt-32" },
+  { col: "md:col-span-5", media: "aspect-[4/5] md:aspect-[4/5]", offset: "" },
+  { col: "md:col-span-7", media: "aspect-[3/2]", offset: "md:mt-32" },
 ];
 
 export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
@@ -42,7 +42,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
       </section>
 
       <section className="pb-12">
-        <div className="wrap grid gap-x-8 gap-y-20 md:grid-cols-12">
+        <div className="wrap grid gap-x-8 gap-y-20 md:grid-cols-12 md:gap-y-16">
           {t.cases.map((c, i) => {
             const l = layout[i % layout.length];
             return (

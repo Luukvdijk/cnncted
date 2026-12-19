@@ -273,6 +273,18 @@ html.lenis body {
   }
 }
 
+/* Above-the-fold headings: a rise in CSS, painted with the first HTML. Starts at 0.01 opacity
+   (not 0) so the browser counts it as the largest paint right away. */
+.rise-now {
+  animation: rise-now 1.15s var(--ease-out-expo) both;
+}
+@keyframes rise-now {
+  from {
+    opacity: 0.01;
+    translate: 0 0.35em;
+  }
+}
+
 /* Above-the-fold fade: CSS only, so the text paints before the JS arrives. */
 .fade-now {
   animation: fade-now 1.3s var(--ease-out-expo) both;
@@ -357,7 +369,8 @@ html.lenis body {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
-  .fade-now {
+  .fade-now,
+  .rise-now {
     animation: none;
   }
   .btn-dot::before {

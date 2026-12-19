@@ -67,7 +67,7 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM ?? "Cnncted website <website@luukvandijk.com>",
+        from: process.env.CONTACT_FROM ?? "Cnncted website <website@cnnctedmedia.com>",
         to: (process.env.CONTACT_TO ?? site.email).split(",").map((s) => s.trim()),
         reply_to: data.email,
         subject,

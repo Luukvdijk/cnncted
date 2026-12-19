@@ -4,8 +4,9 @@ import { useRef, type ElementType } from "react";
 import { gsap, prefersReducedMotion, SplitText, useGSAP } from "@/lib/gsap";
 
 /**
- * Heading whose words rise out of their lines. Plays when scrolled into view,
- * or straight away with `immediate` (used above the fold).
+ * Heading whose words rise out of their lines when scrolled into view.
+ * `immediate` (above the fold) uses a CSS rise instead, so the heading is painted with the
+ * first HTML and never waits for JS: it is often the page's largest paint (LCP).
  */
 export function Reveal({
   as: Tag = "h2",
@@ -27,7 +28,7 @@ export function Reveal({
   useGSAP(
     () => {
       const el = ref.current;
-      if (!el) return;
+      if (!el || immediate) return;
       if (prefersReducedMotion()) {
         gsap.set(el, { autoAlpha: 1 });
         return;
@@ -54,7 +55,7 @@ export function Reveal({
   );
 
   return (
-    <Tag ref={ref} id={id} className={`reveal ${className}`}>
+    <Tag ref={ref} id={id} className={`${immediate ? "rise-now" : "reveal"} ${className}`}>
       {children}
     </Tag>
   );

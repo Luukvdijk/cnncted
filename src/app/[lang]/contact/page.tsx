@@ -27,13 +27,18 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
     <PageShell lang={lang}>
       <section className="pt-36 pb-28 md:pt-52 md:pb-40">
         <div className="wrap">
-          <Reveal as="h1" immediate className="display max-w-[11ch]">
-            {c.title}
-            <Dot />
-          </Reveal>
-          <FadeIn as="p" immediate delay={0.3} className="lead mt-10 max-w-xl text-grey">
-            {c.sub}
-          </FadeIn>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+            <Reveal as="h1" immediate className="display max-w-[11ch] lg:col-span-8">
+              {c.title}
+              <Dot />
+            </Reveal>
+            <FadeIn immediate delay={0.3} className="grid justify-items-start gap-6 lg:col-span-4 lg:pb-4">
+              <p className="lead max-w-xl text-grey">{c.sub}</p>
+              <Button href="#book" variant="lime">
+                {c.details.callLabel}
+              </Button>
+            </FadeIn>
+          </div>
 
           <div className="mt-16 grid gap-16 md:mt-24 lg:grid-cols-12 lg:gap-8">
             <FadeIn immediate delay={0.4} className="lg:col-span-7">
@@ -46,11 +51,6 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                   <a href={`mailto:${site.email}`} className="link-line">
                     {site.email}
                   </a>
-                </Detail>
-                <Detail term={c.details.call}>
-                  <Button href="#book" variant="lime" className="mt-2">
-                    {c.details.callLabel}
-                  </Button>
                 </Detail>
                 <Detail term={c.details.location}>{t.footer.location}</Detail>
                 <Detail term={c.details.reply}>{c.details.replyValue}</Detail>
