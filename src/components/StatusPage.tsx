@@ -15,7 +15,7 @@ export function StatusPage({
   return (
     <section className="wrap grid min-h-svh content-center gap-10 pt-28 pb-16 md:grid-cols-12 md:items-end md:gap-8 md:pt-32">
       <p aria-hidden="true" className="text-[clamp(5rem,19vw,17rem)] leading-[0.8] font-extrabold tracking-[-0.07em] md:col-span-6">
-        <span className="inline-block rounded-[0.12em] bg-lime px-[0.08em] pb-[0.06em]">{code}</span>
+        <span className="inline-block rounded-[0.14em] bg-lime px-[0.16em] pt-[0.08em] pb-[0.12em]">{code}</span>
       </p>
       <div className="grid gap-8 md:col-span-6 md:pb-[0.4rem]">
         <h1 className="h2 max-w-[13ch] text-[clamp(2.5rem,5.4vw,5.6rem)]">

@@ -12,11 +12,12 @@ export function Statement({ text }: { text: string }) {
       const el = ref.current;
       if (!el || prefersReducedMotion()) return;
       const split = SplitText.create(el, { type: "words" });
+      // Opacity, not color: it runs on the compositor, so phones keep their frame rate.
       gsap.fromTo(
         split.words,
-        { color: "#c9ccc4" },
+        { opacity: 0.22 },
         {
-          color: "#0e0e10",
+          opacity: 1,
           stagger: 0.1,
           ease: "none",
           scrollTrigger: { trigger: el, start: "top 78%", end: "bottom 42%", scrub: true },

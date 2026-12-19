@@ -26,17 +26,18 @@ export function Services({ t }: { t: Dictionary["services"] }) {
     () => {
       if (prefersReducedMotion()) {
         gsap.set("[data-line-fill]", { scaleY: 1 });
-        return;
+      } else {
+        gsap.fromTo(
+          "[data-line-fill]",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: { trigger: "[data-line]", start: "top 55%", end: "bottom 55%", scrub: true },
+          },
+        );
       }
-      gsap.fromTo(
-        "[data-line-fill]",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: { trigger: "[data-line]", start: "top 55%", end: "bottom 55%", scrub: true },
-        },
-      );
+      // The picture follows the active service with or without motion (it just swaps under reduced motion).
       gsap.utils.toArray<HTMLElement>("[data-service]").forEach((el, i) => {
         ScrollTrigger.create({
           trigger: el,
@@ -97,7 +98,7 @@ export function Services({ t }: { t: Dictionary["services"] }) {
                   alt={i === active ? v.alt : ""}
                   fill
                   sizes="40vw"
-                  className={`object-cover transition-[opacity,scale] duration-1000 ease-(--ease-out-expo) ${
+                  className={`object-cover transition-[opacity,scale] duration-1000 ease-(--ease-out-expo) motion-reduce:transition-none ${
                     i === active ? "scale-100 opacity-100" : "scale-110 opacity-0"
                   }`}
                 />
