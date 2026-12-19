@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 
-/** Origin of the site, without a trailing slash. Set `SITE_URL` in Vercel; defaults to the concept preview. */
-export const SITE_URL = (process.env.SITE_URL || "https://cnncted.luukvandijk.com").replace(/\/+$/, "");
+/**
+ * Origin of the site, without a trailing slash. Set `SITE_URL` in Vercel; defaults to production.
+ * The bare cnnctedmedia.com 308-redirects to www in Vercel, so it is mapped to www here: link
+ * previews (WhatsApp, LinkedIn) often skip og:image behind a redirect, and canonicals must not redirect.
+ */
+export const SITE_URL = (process.env.SITE_URL || "https://www.cnnctedmedia.com")
+  .replace(/\/+$/, "")
+  .replace("://cnnctedmedia.com", "://www.cnnctedmedia.com");
 
 /** Title, description, canonical, Open Graph and Twitter for one page, from one place. */
 export function pageMeta({
