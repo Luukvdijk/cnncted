@@ -175,8 +175,10 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
               <span className="meta text-base">
                 {l.next}: {next.sector}
               </span>
-              <span className="h2 mt-4 block transition-colors duration-500 group-hover:text-grey">
-                {next.title}
+              <span className="h2 mt-4 block">
+                <span className="bg-[linear-gradient(var(--color-lime),var(--color-lime))] bg-[length:0%_0.4em] bg-[position:0_90%] bg-no-repeat box-decoration-clone transition-[background-size] duration-700 ease-(--ease-out-expo) group-hover:bg-[length:100%_0.4em] group-focus-visible:bg-[length:100%_0.4em]">
+                  {next.title}
+                </span>
                 <Dot />
               </span>
             </div>
@@ -186,7 +188,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
                 alt=""
                 fill
                 sizes="(min-width: 768px) 30vw, 100vw"
-                className="object-cover transition-[scale] duration-[1400ms] ease-(--ease-out-expo) group-hover:scale-105"
+                className="object-cover transition-[scale] duration-[1400ms] ease-(--ease-out-expo) group-hover:scale-[1.02]"
               />
             </div>
           </Link>

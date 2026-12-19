@@ -46,7 +46,7 @@ export function CaseCard({
             fill
             sizes={sizes}
             priority={priority}
-            className="object-cover transition-[scale] duration-[1400ms] ease-(--ease-out-expo) group-hover:scale-[1.05]"
+            className="object-cover transition-[scale] duration-[1400ms] ease-(--ease-out-expo) group-hover:scale-[1.02]"
           />
           {c.hoverVideo && (
             <video

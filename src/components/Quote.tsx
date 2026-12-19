@@ -12,7 +12,7 @@ export function Quote({ t }: { t: Dictionary["quote"] }) {
             alt="Player laughing mid-run on the training pitch"
             fill
             sizes="(min-width: 768px) 40vw, 100vw"
-            className="object-cover"
+            className="object-cover object-[50%_22%] md:object-center"
           />
         </div>
         <FadeIn className="flex flex-col justify-center gap-10 p-8 md:col-span-7 md:p-16 lg:p-24">

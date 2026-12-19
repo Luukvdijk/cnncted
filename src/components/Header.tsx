@@ -73,8 +73,8 @@ export function Header({ lang, t }: { lang: string; t: Dictionary["nav"] }) {
               >
                 <span
                   aria-hidden="true"
-                  className={`size-2 rounded-full bg-lime-deep transition-transform duration-500 ease-(--ease-out-expo) ${
-                    isActive(link.href) ? "scale-100" : "scale-0 group-hover:scale-100"
+                  className={`size-2 rounded-full bg-lime-deep transition-[scale,opacity] duration-500 ease-(--ease-out-expo) ${
+                    isActive(link.href) ? "scale-100" : "scale-50 opacity-0 group-hover:scale-100 group-hover:opacity-100"
                   }`}
                 />
                 <span className="link-line">{link.label}</span>

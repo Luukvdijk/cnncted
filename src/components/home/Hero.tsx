@@ -45,14 +45,26 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
         cycle
           .to(word, { yPercent: -115, duration: 0.75, ease: "expo.inOut" })
           .fromTo(next, { yPercent: 115 }, { yPercent: 0, duration: 0.75, ease: "expo.inOut", immediateRender: false }, "<")
-          .to(box.current, { width: () => next.offsetWidth, duration: 0.75, ease: "expo.inOut" }, "<")
+          // Grow with the incoming word; shrink only once the outgoing one has left the pill.
+          .to(
+            box.current,
+            { width: () => next.offsetWidth, duration: next.offsetWidth >= word.offsetWidth ? 0.75 : 0.5, ease: "expo.out" },
+            next.offsetWidth >= word.offsetWidth ? "<" : "<0.4",
+          )
           .call(() => {
             current = (i + 1) % words.length;
           })
           .to({}, { duration: 1.9 });
       });
 
-      // The reel opens up to full bleed as it scrolls into place.
+      // The reel opens up to full bleed as it scrolls into place (not on phones: it costs frames there).
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        window.addEventListener("resize", fit);
+        return () => {
+          stopWaiting();
+          window.removeEventListener("resize", fit);
+        };
+      }
       const scroll = { trigger: "[data-reel]", start: "top 92%", end: "top 8%", scrub: true };
       gsap.fromTo(
         "[data-reel]",
@@ -70,8 +82,10 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
     { scope: root },
   );
 
-  // The reel loads after the page is done, so the poster (the first big paint) gets
-  // the bandwidth first. People who ask for less motion get the poster only.
+  const userPaused = useRef(false);
+
+  // The reel loads on the visitor's first scroll, tap or key press, so the poster stays the
+  // first big paint (LCP) and gets the bandwidth. People who ask for less motion get the poster only.
   useEffect(() => {
     const v = video.current;
     if (!v || prefersReducedMotion()) {
@@ -82,14 +96,29 @@ export function Hero({ lang, t }: { lang: string; t: Dictionary["hero"] }) {
       v.src = site.showreel.src;
       v.play().catch(() => setPlaying(false));
     };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => window.removeEventListener("load", start);
+    const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
+    const first = () => {
+      events.forEach((e) => window.removeEventListener(e, first));
+      start();
+    };
+    events.forEach((e) => window.addEventListener(e, first, { once: true, passive: true }));
+    // Off screen the reel pauses, so it never competes with scrolling for frames.
+    const io = new IntersectionObserver(([entry]) => {
+      if (!v.src) return;
+      if (!entry.isIntersecting) v.pause();
+      else if (!userPaused.current) v.play().catch(() => {});
+    });
+    io.observe(v);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, first));
+      io.disconnect();
+    };
   }, []);
 
   const toggle = () => {
     const v = video.current;
     if (!v) return;
+    userPaused.current = !v.paused;
     if (v.paused) v.play().catch(() => {});
     else v.pause();
   };
