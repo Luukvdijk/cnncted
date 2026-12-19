@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getDictionary, locales } from "@/content";
-
-const base = "https://cnncted.luukvandijk.com";
+import { SITE_URL as base } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return locales.flatMap((lang) => {
