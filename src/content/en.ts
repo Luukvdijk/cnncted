@@ -25,6 +25,7 @@ export const en: Dictionary = {
   },
   pageMeta: {
     work: "Hospitality, sport, lifestyle and events: photo and video campaigns by Cnncted, shot by our own crew in Amsterdam and beyond.",
+    services: "Strategy, content, social and paid growth from one Amsterdam crew. Start with content, add socials, or hand us your whole online presence.",
     about: "Meet Cnncted: a small, hands-on creative marketing team from Amsterdam that plans the shoot, holds the camera and reads the numbers.",
     contact: "Start a project with Cnncted. Tell us about your brand and what you need, or book a call. We reply within one business day.",
   },
@@ -108,8 +109,9 @@ export const en: Dictionary = {
     { value: "0", label: "handoffs", text: "No chain of freelancers between your brief and the result." },
   ],
   quote: {
+    title: "what clients say",
     text: "Cnncted understood the room before they ever picked up a camera.",
-    by: "Hospitality client, Amsterdam",
+    by: "Review by a hospitality client, Amsterdam",
   },
   cta: {
     title: "let's get connected",
@@ -130,6 +132,31 @@ export const en: Dictionary = {
   workPage: {
     title: "the work",
     sub: "Hospitality, sport, lifestyle and culture. Different rooms, same approach: be there, shoot it right, make it travel.",
+  },
+  servicesPage: {
+    title: "what we do",
+    sub: "Four disciplines, one crew. Pick the part you need, or hand us the whole picture and we'll connect it.",
+    included: "What's included",
+    packagesTitle: "three ways to start",
+    packagesSub: "Every brand starts somewhere different. Scope decides the price, so we quote per project after a first call.",
+    price: "Price on request",
+    packages: [
+      {
+        name: "content",
+        text: "Photo and video for your channels, shot on location by our own crew and delivered ready to post.",
+        items: ["Shoot days on location", "Photo and video edits", "Cuts for every platform"],
+      },
+      {
+        name: "content + socials",
+        text: "The content, plus the people who plan it, post it, answer the comments and tell you what worked.",
+        items: ["Everything in content", "Channel management", "Captions, planning and monthly reporting"],
+      },
+      {
+        name: "total online findability",
+        text: "Your whole online presence in one team: content, socials and the strategy that makes the right people find you.",
+        items: ["Everything in content + socials", "Strategy and positioning", "Ongoing optimisation"],
+      },
+    ],
   },
   casePage: {
     back: "all work",

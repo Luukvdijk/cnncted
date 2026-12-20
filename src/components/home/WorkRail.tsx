@@ -41,13 +41,14 @@ export function WorkRail({ lang, t, cases }: { lang: string; t: Dictionary["work
 
   return (
     <section ref={section} className="on-dark overflow-hidden bg-ink text-paper lg:flex lg:h-svh lg:flex-col">
-      <div className="wrap flex flex-wrap items-end justify-between gap-6 pt-24 lg:pt-24">
-        <div>
+      {/* On desktop the title and intro share one row, so the cards keep their room on short screens. */}
+      <div className="wrap flex flex-wrap items-end justify-between gap-6 pt-24 lg:pt-16">
+        <div className="lg:flex lg:items-end lg:gap-12">
           <Reveal className="h2">
             {t.title}
             <Dot />
           </Reveal>
-          <p className="lead mt-5 max-w-md text-paper/70">{t.sub}</p>
+          <p className="lead mt-5 max-w-md text-paper/70 lg:mt-0 lg:mb-[0.4em] lg:max-w-sm">{t.sub}</p>
         </div>
         <Link href={`/${lang}/work`} className="link-line text-lg font-semibold">
           {t.all} →
@@ -56,7 +57,7 @@ export function WorkRail({ lang, t, cases }: { lang: string; t: Dictionary["work
 
       <div
         ref={track}
-        className="mt-12 flex snap-x snap-mandatory scroll-px-[clamp(1rem,4vw,3.5rem)] gap-5 overflow-x-auto px-[clamp(1rem,4vw,3.5rem)] pb-24 [scrollbar-width:none] lg:mt-auto lg:w-max lg:snap-none lg:gap-8 lg:overflow-visible lg:pb-[6vh]"
+        className="mt-12 flex snap-x lg:items-start snap-mandatory scroll-px-[clamp(1rem,4vw,3.5rem)] gap-5 overflow-x-auto px-[clamp(1rem,4vw,3.5rem)] pb-24 [scrollbar-width:none] lg:mt-auto lg:w-max lg:snap-none lg:gap-8 lg:overflow-visible lg:pb-[6vh]"
       >
         {cases.map((c) => {
           // Swipe row (below lg): every card the same size. Pinned rail: landscape covers stay wide.
@@ -68,15 +69,15 @@ export function WorkRail({ lang, t, cases }: { lang: string; t: Dictionary["work
               lang={lang}
               viewLabel={t.view}
               sizes="(min-width: 1024px) 50vw, 80vw"
-              className={`w-[78vw] shrink-0 snap-start sm:w-[24rem] ${landscape ? "lg:w-[calc((100svh-29rem)*1.5)]" : "lg:w-[calc((100svh-29rem)*0.8)]"}`}
-              mediaClassName={landscape ? "aspect-[4/5] lg:aspect-[3/2]" : "aspect-[4/5]"}
+              className={`w-[78vw] shrink-0 snap-start sm:w-[24rem] ${landscape ? "lg:w-[calc((100svh-30rem)*1.5)]" : "lg:w-[max(15rem,calc(100svh-30rem))]"}`}
+              mediaClassName={landscape ? "aspect-[4/5] lg:aspect-[3/2]" : "aspect-[4/5] lg:aspect-square"}
               titleClassName="text-[clamp(1.35rem,1.9vw,1.85rem)]"
             />
           );
         })}
         <Link
           href={`/${lang}/work`}
-          className="on-lime group flex aspect-square w-[70vw] shrink-0 snap-start flex-col justify-between rounded-full bg-lime p-10 text-ink sm:w-[22rem] lg:w-[calc(100svh-30rem)] lg:self-center"
+          className="on-lime group flex aspect-square w-[70vw] shrink-0 snap-start flex-col justify-between rounded-full bg-lime p-10 text-ink sm:w-[22rem] lg:w-[max(15rem,calc(100svh-30rem))] lg:self-center"
         >
           <span className="mx-[14%] mt-[22%] text-center text-[clamp(1.5rem,2.3vw,2.3rem)] leading-[0.95] font-extrabold tracking-[-0.05em] text-balance">
             {t.more}

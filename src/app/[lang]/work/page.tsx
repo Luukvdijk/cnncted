@@ -16,12 +16,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work">): P
   return pageMeta({ path: `/${lang}/work`, title: t.nav.work, description: t.pageMeta.work, image: "/og/work.png" });
 }
 
-// Alternating wide and narrow tiles, the narrow ones dropped a little lower.
+// Alternating wide and narrow tiles, the narrow ones dropped a little lower. Sized so no tile
+// fills a whole laptop screen and the columns end close together (little empty white).
 const layout = [
-  { col: "md:col-span-7", media: "aspect-[4/5] md:aspect-[5/6]", offset: "" },
-  { col: "md:col-span-5", media: "aspect-[4/5]", offset: "md:mt-32" },
-  { col: "md:col-span-5", media: "aspect-[4/5] md:aspect-[4/5]", offset: "" },
-  { col: "md:col-span-7", media: "aspect-[3/2]", offset: "md:mt-32" },
+  { col: "md:col-span-7", media: "aspect-[4/5] md:aspect-[4/3]", offset: "" },
+  { col: "md:col-span-5", media: "aspect-[4/5] md:aspect-square", offset: "md:mt-20" },
+  { col: "md:col-span-5", media: "aspect-[4/5] md:aspect-square", offset: "" },
+  { col: "md:col-span-7", media: "aspect-[4/5] md:aspect-[4/3]", offset: "md:mt-20" },
 ];
 
 export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {

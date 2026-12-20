@@ -179,7 +179,9 @@ html.lenis body {
   .btn:focus-visible .btn-dot::before {
     transform: scale(60);
   }
+  /* A solid ink border on every button, so the hover fill never shows a hairline at the edge. */
   .btn-ink {
+    border: 1.5px solid var(--color-ink);
     background: var(--color-ink);
     color: var(--color-paper);
   }
@@ -188,6 +190,7 @@ html.lenis body {
     color: var(--color-ink);
   }
   .btn-lime {
+    border: 1.5px solid var(--color-ink);
     background: var(--color-lime);
     color: var(--color-ink);
     --btn-dot: var(--color-ink);
@@ -203,7 +206,7 @@ html.lenis body {
   .btn-line:hover,
   .btn-line:focus-visible {
     color: var(--color-ink);
-    border-color: var(--color-lime-deep);
+    border-color: var(--color-ink);
   }
   .on-dark .btn-line {
     --btn-dot: var(--color-lime);

@@ -17,7 +17,7 @@ export function Header({ lang, t }: { lang: string; t: Dictionary["nav"] }) {
 
   const links = [
     { href: `/${lang}/work`, label: t.work },
-    { href: `/${lang}#services`, label: t.services },
+    { href: `/${lang}/services`, label: t.services },
     { href: `/${lang}/about`, label: t.about },
     { href: `/${lang}/contact`, label: t.contact },
   ];

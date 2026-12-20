@@ -71,7 +71,7 @@ export function CaseCard({
             {viewLabel}
             <span aria-hidden="true">→</span>
           </span>
-          <span className="absolute top-4 left-4 flex gap-1.5 text-[0.8rem] font-semibold text-ink">
+          <span className="absolute top-4 left-4 flex gap-1.5 text-[0.8rem] font-semibold whitespace-nowrap text-ink">
             <span className="rounded-full bg-paper px-3.5 py-1.5">{c.sector}</span>
             <span className="rounded-full bg-paper/80 px-3.5 py-1.5 backdrop-blur">{c.year}</span>
           </span>
