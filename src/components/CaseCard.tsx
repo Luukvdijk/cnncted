@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, ViewTransition } from "react";
 import type { Case } from "@/content";
+import { prefersReducedMotion } from "@/lib/gsap";
 import { Dot } from "./Dot";
 
 /** A project tile. Its cover morphs into the case page hero on click. */
@@ -38,7 +39,7 @@ export function CaseCard({
     <Link
       href={`/${lang}/work/${c.slug}`}
       className={`group block ${className}`}
-      onMouseEnter={() => video.current?.play().catch(() => {})}
+      onMouseEnter={() => !prefersReducedMotion() && video.current?.play().catch(() => {})}
       onMouseLeave={() => video.current?.pause()}
     >
       <ViewTransition name={`case-${c.slug}`} share="morph" default="none">
@@ -60,7 +61,7 @@ export function CaseCard({
               playsInline
               preload="none"
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:hidden"
             />
           )}
           {/* Hover/focus label inside the card (no cursor follower). */}

@@ -50,11 +50,11 @@ export function Footer({ lang, t }: { lang: string; t: Dictionary }) {
           <span>
             © {year} {f.rights}
           </span>
-          <a href="https://www.luukvandijk.com" className="link-line -my-2 inline-block py-2 text-paper/50 hover:text-paper">
-            {f.credit}
+          <a href="https://www.luukvandijk.com" className="link-pad -my-2 inline-block py-2 text-paper/50 hover:text-paper">
+            <span className="link-line">{f.credit}</span>
           </a>
-          <a href="#top" className="link-line -my-2 inline-block py-2 text-paper">
-            {f.top} ↑
+          <a href="#top" className="link-pad -my-2 inline-block py-2 text-paper">
+            <span className="link-line">{f.top} ↑</span>
           </a>
         </div>
       </div>

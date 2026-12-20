@@ -70,10 +70,8 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
       />
       <section className="pt-32 md:pt-44">
         <div className="wrap">
-          <Link href={`/${lang}/work`} className="link-line -my-3 inline-block py-3 text-base font-semibold">
-            ← {l.back}
-          </Link>
-          <Reveal as="h1" immediate className="display mt-10 max-w-[12ch] md:mt-14">
+          <Link href={`/${lang}/work`} className="link-pad -my-3 inline-block py-3 text-base font-semibold"><span className="link-line">← {l.back}</span></Link>
+          <Reveal as="h1" immediate className="mt-10 max-w-[14ch] text-[clamp(2.8rem,7.4vw,8.25rem)] leading-[0.98] font-extrabold tracking-[-0.055em] md:mt-14">
             <Highlight text={c.title} word={c.highlight} />
             <Dot />
           </Reveal>
@@ -87,7 +85,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
 
         <div className="wrap mt-10 md:mt-14">
           <ViewTransition name={`case-${c.slug}`} share="morph" default="none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-ink-soft sm:aspect-[16/10] lg:aspect-[16/8]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-ink-soft sm:aspect-[16/10] lg:aspect-[21/9]">
               <Image src={cover} alt={c.cover.alt} fill priority sizes="100vw" className="object-cover object-[50%_42%]" />
             </div>
           </ViewTransition>
@@ -118,11 +116,11 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
           <Reveal className="h2 max-w-[16ch]">
             {c.createdTitle}
           </Reveal>
-          <div className="mt-14 columns-1 gap-5 sm:columns-2 md:mt-20 md:gap-6">
+          <div className="mt-14 columns-1 gap-5 sm:columns-2 md:mt-20 md:gap-6 lg:columns-3">
             {c.gallery.map((m, i) => (
               <FadeIn key={`${m.src}-${i}`} className="mb-5 break-inside-avoid md:mb-6">
                 <div className="overflow-hidden rounded-[1.25rem] bg-mist" style={{ aspectRatio: `${m.width} / ${m.height}` }}>
-                  <Media item={m} sizes="(min-width: 640px) 50vw, 100vw" />
+                  <Media item={m} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
                 </div>
               </FadeIn>
             ))}

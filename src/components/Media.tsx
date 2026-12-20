@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/lib/gsap";
 import type { Media as MediaItem } from "@/content";
 
-/** Muted loop that only plays while it's on screen. */
+/** Muted loop that only plays while it's on screen. Under reduced motion it waits for a click (native controls). */
 export function InViewVideo({
   src,
   poster,
@@ -17,10 +18,15 @@ export function InViewVideo({
   className?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [still, setStill] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    if (prefersReducedMotion()) {
+      setStill(true);
+      return;
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) video.play().catch(() => {});
@@ -41,6 +47,7 @@ export function InViewVideo({
       loop
       playsInline
       preload="metadata"
+      controls={still}
       aria-label={label}
       className={className}
     />

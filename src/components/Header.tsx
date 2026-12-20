@@ -69,7 +69,7 @@ export function Header({ lang, t }: { lang: string; t: Dictionary["nav"] }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="group relative inline-flex items-center gap-2 text-[1.05rem] font-semibold tracking-[-0.02em]"
+                className="link-pad group relative inline-flex items-center gap-2 text-[1.05rem] font-semibold tracking-[-0.02em]"
               >
                 <span
                   aria-hidden="true"

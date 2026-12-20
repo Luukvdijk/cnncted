@@ -216,16 +216,51 @@ html.lenis body {
     border-color: var(--color-lime);
   }
 
+  /* Hover: a lime marker stroke behind the word, set a little off-centre to the bottom right. */
   .link-line {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1.5px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.5s var(--ease-out-expo);
+    position: relative;
+    isolation: isolate;
   }
-  .link-line:hover,
-  .link-line:focus-visible {
-    background-size: 100% 1.5px;
+  .link-line::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0.4em;
+    bottom: -0.2em;
+    left: 0.22em;
+    right: -0.3em;
+    border-radius: 0.14em;
+    background: var(--color-lime);
+    rotate: -1.6deg;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .link-line:hover::after,
+  .link-line:focus-visible::after,
+  .link-pad:hover > .link-line::after,
+  .link-pad:focus-visible > .link-line::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Unlayered so it beats colour utilities: on dark ground the marker covers the whole word and the word
+   turns ink to stay readable. */
+.on-dark .link-line::after {
+  top: 0.1em;
+}
+.on-dark .link-line {
+  transition: color 0.3s var(--ease-out-expo);
+}
+.on-dark .link-line:hover,
+.on-dark .link-line:focus-visible,
+.on-dark .link-pad:hover > .link-line,
+.on-dark .link-pad:focus-visible > .link-line {
+  color: var(--color-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-line::after {
+    transition: none;
   }
 }
 
@@ -366,6 +401,16 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Less motion: every CSS transition and animation lands at once (hover states still change). */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
   ::view-transition-old(*),
   ::view-transition-new(*),
   ::view-transition-group(*) {
