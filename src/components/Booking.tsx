@@ -53,6 +53,34 @@ function loadCal() {
 export function Booking({ t }: { t: Dictionary["contact"]["book"] }) {
   const [open, setOpen] = useState(false);
   const holder = useRef<HTMLDivElement>(null);
+  const opened = useRef(false);
+  const viaLink = useRef(false);
+
+  // A "book a call" link anywhere (#book) counts as the click: open straight away.
+  useEffect(() => {
+    const fromLink = () => {
+      if (opened.current) return;
+      opened.current = true;
+      viaLink.current = true;
+      setOpen(true);
+      track("booking_open", { via: "link" });
+    };
+    const check = () => window.location.hash === "#book" && fromLink();
+    check();
+    // The URL can update just after this page mounts on a client-side navigation.
+    const raf = requestAnimationFrame(check);
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      if (a && a.getAttribute("href")?.endsWith("#book")) fromLink();
+    };
+    window.addEventListener("hashchange", check);
+    document.addEventListener("click", onClick, true);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", check);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open || !holder.current) return;
@@ -70,7 +98,20 @@ export function Booking({ t }: { t: Dictionary["contact"]["book"] }) {
       hideEventTypeDetails: false,
       cssVarsPerTheme: { light: { "cal-brand": "#0e0e10" } },
     });
+    // Arrived through a link: keep the heading and calendar in view while it loads and once it has its size.
+    const toBook = () => {
+      if (viaLink.current) document.getElementById("book")?.scrollIntoView({ block: "start" });
+    };
+    const raf = requestAnimationFrame(toBook);
+    ns("on", {
+      action: "linkReady",
+      callback: () => {
+        toBook();
+        viaLink.current = false;
+      },
+    });
     ns("on", { action: "bookingSuccessful", callback: () => track("book_call", { method: "cal.com" }) });
+    return () => cancelAnimationFrame(raf);
   }, [open]);
 
   if (!open) {
@@ -80,6 +121,7 @@ export function Booking({ t }: { t: Dictionary["contact"]["book"] }) {
         <button
           type="button"
           onClick={() => {
+            opened.current = true;
             setOpen(true);
             track("booking_open");
           }}
