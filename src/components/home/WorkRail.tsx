@@ -68,7 +68,7 @@ export function WorkRail({ lang, t, cases }: { lang: string; t: Dictionary["work
               lang={lang}
               viewLabel={t.view}
               sizes="(min-width: 1024px) 50vw, 80vw"
-              className={`w-[78vw] shrink-0 snap-start sm:w-[24rem] ${landscape ? "lg:w-[calc((100svh-28rem)*1.5)]" : "lg:w-[calc((100svh-28rem)*0.8)]"}`}
+              className={`w-[78vw] shrink-0 snap-start sm:w-[24rem] ${landscape ? "lg:w-[calc((100svh-29rem)*1.5)]" : "lg:w-[calc((100svh-29rem)*0.8)]"}`}
               mediaClassName={landscape ? "aspect-[4/5] lg:aspect-[3/2]" : "aspect-[4/5]"}
               titleClassName="text-[clamp(1.35rem,1.9vw,1.85rem)]"
             />

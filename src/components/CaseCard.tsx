@@ -17,6 +17,7 @@ export function CaseCard({
   className = "",
   heading: Heading = "h3",
   priority = false,
+  madeLabel,
 }: {
   c: Case;
   lang: string;
@@ -27,6 +28,8 @@ export function CaseCard({
   className?: string;
   heading?: "h2" | "h3";
   priority?: boolean;
+  /** When set, the card also lists the deliverables as chips (work overview). */
+  madeLabel?: string;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const cover = c.cover.type === "video" ? c.cover.poster : c.cover.src;
@@ -74,11 +77,24 @@ export function CaseCard({
           </span>
         </div>
       </ViewTransition>
-      <Heading className={`h3 mt-5 ${titleClassName}`}>
+      <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.95rem]">
+        <span className="font-bold tracking-[-0.02em]">{c.brand}</span>
+        {madeLabel && <span className="meta">{c.services.join(" / ")}</span>}
+      </p>
+      <Heading className={`h3 mt-2 ${titleClassName}`}>
         {c.title}
         <Dot />
       </Heading>
       <p className="meta mt-2 max-w-md">{c.summary}</p>
+      {madeLabel && (
+        <ul aria-label={madeLabel} className="mt-5 flex flex-wrap gap-2">
+          {c.deliverables.map((d) => (
+            <li key={d} className="rounded-full border border-line px-4 py-2 text-[0.9rem] font-medium">
+              {d}
+            </li>
+          ))}
+        </ul>
+      )}
     </Link>
   );
 }

@@ -59,6 +59,7 @@ export const en: Dictionary = {
     all: "all work",
     view: "view",
     more: "see every project",
+    made: "What we made",
   },
   services: {
     title: "everything your brand needs online, connected",
@@ -160,12 +161,12 @@ export const en: Dictionary = {
     team: [
       {
         name: "Floris",
-        role: "Co-founder, creative direction",
+        role: "Co-founder, sales and partnerships",
         photo: img("team-floris.jpg", "Floris filming pitch-side with a gimbal", 1584, 2400),
       },
       {
         name: "Joshua",
-        role: "Co-founder, photography and film",
+        role: "Co-founder, creative direction",
         photo: img("team-joshua-pfp.jpg", "Portrait of Joshua leaning on a railing at a night venue", 900, 1600),
       },
       {
@@ -235,6 +236,8 @@ export const en: Dictionary = {
       title: "plated, poured, impossible to skip",
       highlight: "plated",
       summary: "Rooftop content for LuminAir Amsterdam, plus menu photography and nightlife content for a fine-dining kitchen and bar.",
+      brand: "LuminAir Amsterdam",
+      deliverables: ["Rooftop reels", "Menu photography", "Bar and nightlife content"],
       client: "LuminAir Amsterdam, and a fine-dining kitchen and bar",
       services: ["Photography", "Content", "Social"],
       year: "2025 to now",
@@ -258,6 +261,8 @@ export const en: Dictionary = {
       title: "off the pitch is half the story",
       highlight: "pitch",
       summary: "The Barça Academy aftermovie, plus match-day and behind-the-scenes content for a first-team squad.",
+      brand: "Barça Academy",
+      deliverables: ["Aftermovie", "Match-day photo sets", "Training content", "Behind the scenes"],
       client: "Barça Academy, and a first-team squad",
       services: ["Photography", "Video", "Content"],
       year: "2025 to now",
@@ -294,6 +299,8 @@ export const en: Dictionary = {
       title: "built for people who move fast",
       highlight: "fast",
       summary: "On-the-road content for a lifestyle and automotive audience.",
+      brand: "Road rally",
+      deliverables: ["Rally film", "Driver portraits", "Social cut-downs"],
       client: "Lifestyle and automotive audience",
       services: ["Video", "Content", "Social"],
       year: "2025",
@@ -317,6 +324,8 @@ export const en: Dictionary = {
       title: "the room, the crowd, the night",
       highlight: "night",
       summary: "Club nights for VYRA, plus festival and awards coverage that captures culture as it happens.",
+      brand: "VYRA",
+      deliverables: ["Club night recaps", "Festival coverage", "Award show content"],
       client: "VYRA, plus festivals and award shows",
       services: ["Photography", "Video", "Content"],
       year: "2025",
