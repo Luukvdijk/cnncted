@@ -14,10 +14,10 @@ Contact: info@cnnctedmedia.com. Replies within one business day. Calls can be bo
 
 - [Home](${SITE_URL}/en): what Cnncted does, selected work, services, process
 - [Work](${SITE_URL}/en/work): all projects
-- [Hospitality case](${SITE_URL}/en/work/hospitality): menu photography and nightlife content for a fine-dining kitchen and bar in Amsterdam
-- [Sport case](${SITE_URL}/en/work/sport): matchday and behind-the-scenes content for a first-team squad
+- [Hospitality case](${SITE_URL}/en/work/hospitality): rooftop content for LuminAir Amsterdam, plus menu photography and nightlife content for a fine-dining kitchen and bar in Amsterdam
+- [Sport case](${SITE_URL}/en/work/sport): the Barça Academy aftermovie, plus matchday and behind-the-scenes content for a first-team squad
 - [Lifestyle case](${SITE_URL}/en/work/lifestyle): on-the-road content for a lifestyle and automotive audience
-- [Events case](${SITE_URL}/en/work/events): festival, awards and nightlife coverage, including the Diversity Sport Awards
+- [Events case](${SITE_URL}/en/work/events): festival, awards and nightlife coverage, including VYRA club nights and the Diversity Sport Awards
 - [About](${SITE_URL}/en/about): the team and how they work
 - [Contact](${SITE_URL}/en/contact): project enquiry form and call booking
 
