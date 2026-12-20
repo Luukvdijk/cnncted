@@ -3,7 +3,8 @@ export type Locale = (typeof locales)[number];
 
 export const site = {
   email: "info@cnnctedmedia.com",
-  calendly: "https://calendly.com/cnnctedmedia-info/new-meeting",
+  /** Cal.com event "Intro call" (replaced Calendly on 2026-12-20). */
+  booking: "https://cal.com/cnncted/intro-call",
   instagram: "https://www.instagram.com/cnncted.media/",
   linkedin: "https://www.linkedin.com/company/cnncted-media/",
   showreel: {

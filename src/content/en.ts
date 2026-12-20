@@ -240,7 +240,7 @@ export const en: Dictionary = {
       load: "show available times",
       frameTitle: "Book a call with Cnncted",
       fallback: "Calendar not loading?",
-      fallbackLink: "Open it on Calendly",
+      fallbackLink: "Open it on Cal.com",
     },
     details: {
       email: "Email",
