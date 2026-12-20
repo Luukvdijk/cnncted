@@ -8,7 +8,7 @@ Concept website for Cnncted, a creative marketing agency from Amsterdam (owner F
 - Work branch is `dev` (Luuk, 2026-12-19): commit and push there, never straight to `main`. `dev` pushes get a Vercel preview; merge to `main` only when Luuk asks.
 - Next.js 16 App Router, Tailwind v4, GSAP (ScrollTrigger, SplitText) and Lenis for motion. Run with preview entry `cnncted` (port 5185).
 - Routes live under `src/app/[lang]` so Dutch can be added later: add `nl` to `locales` in `src/content/site.ts` and a `src/content/nl.ts` typed as `Dictionary`. Only `en` exists now; `/` redirects to `/en` (next.config.ts).
-- All copy, cases and media references: `src/content/en.ts`. Case pages are generated from `cases`.
+- All copy, cases and media references: `src/content/en.ts`. Case pages are generated from `cases`. `/[lang]/services` shows the four disciplines (`services.list`) plus the three packages from the 2026-11-03 meeting (`servicesPage.packages`, price on request).
 - Media in `public/media/`: photos resized from their old site, the showreel and case clips cut from their 4K files with ffmpeg (no audio).
 - Page transitions use React `<ViewTransition>` (`PageShell`), work card covers morph into the case hero (`case-<slug>` names).
 - Visual system: white base, ink `#0e0e10`, lime `#d6ff3f` from the logo dot, Schibsted Grotesk, lowercase headings that end in the lime dot (`<Dot />`). No eyebrow labels.
