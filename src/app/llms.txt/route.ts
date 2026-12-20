@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 const body = `# Cnncted
 
-> Cnncted is a creative marketing agency from Amsterdam, the Netherlands. One small team runs a brand's whole online presence: strategy and brand, content and production (photo and video), social media and community management, and paid social and growth. The crew plans the shoot, holds the camera, edits and reports on the numbers themselves.
+> Cnncted is a creative marketing agency from Amsterdam, the Netherlands. One small team runs a brand's whole online presence: strategy and brand, content and production (photo and video), and social media and community management. The crew plans the shoot, holds the camera, edits and reports on the numbers themselves.
 
 Sectors: hospitality (restaurants, bars, nightlife), sport (football clubs and players), lifestyle and automotive, events and culture (festivals, award shows).
 
@@ -26,7 +26,6 @@ Contact: info@cnnctedmedia.com. Replies within one business day. Calls can be bo
 - Strategy & brand: positioning, visual identity, creative direction, content strategy
 - Content & production: photography, video production, social-first content, campaign concepts
 - Social & community: platform management, community and engagement, captions and copy, monthly reporting
-- Paid & growth: Meta, TikTok and Google ads, influencer collaborations, campaign amplification, performance reporting
 `;
 
 export function GET() {

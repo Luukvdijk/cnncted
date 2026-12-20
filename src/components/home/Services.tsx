@@ -11,11 +11,10 @@ const visuals = [
   { src: "/media/team-floris.jpg", alt: "Floris directing a shoot pitch-side" },
   { src: "/media/hospitality-dessert.jpg", alt: "Plated dessert shot for a fine-dining kitchen" },
   { src: "/media/events-night.jpg", alt: "Guests laughing at a nightlife event" },
-  { src: "/media/sport-keeper-dive.jpg", alt: "Goalkeeper mid-air in a diving save" },
 ];
 
 /**
- * The four disciplines on one line: it draws itself as you scroll and lights
+ * The disciplines on one line: it draws itself as you scroll and lights
  * up each node it reaches. That line is the "connected" in Cnncted.
  */
 export function Services({ t }: { t: Dictionary["services"] }) {

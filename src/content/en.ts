@@ -25,14 +25,14 @@ export const en: Dictionary = {
   },
   pageMeta: {
     work: "Hospitality, sport, lifestyle and events: photo and video campaigns by Cnncted, shot by our own crew in Amsterdam and beyond.",
-    services: "Strategy, content, social and paid growth from one Amsterdam crew. Start with content, add socials, or hand us your whole online presence.",
+    services: "Strategy, content and social from one Amsterdam crew. Start with content, add socials, or hand us your whole online presence.",
     about: "Meet Cnncted: a small, hands-on creative marketing team from Amsterdam that plans the shoot, holds the camera and reads the numbers.",
     contact: "Start a project with Cnncted. Tell us about your brand and what you need, or book a call. We reply within one business day.",
   },
   meta: {
     title: "Cnncted | Creative marketing agency, Amsterdam",
     description:
-      "Cnncted builds the whole online presence of ambitious brands: strategy, content, social and growth, made by one team from Amsterdam.",
+      "Cnncted builds the whole online presence of ambitious brands: strategy, content and social, made by one team from Amsterdam.",
   },
   nav: {
     work: "work",
@@ -47,7 +47,7 @@ export const en: Dictionary = {
   hero: {
     before: "we connect brands with their",
     words: ["guests", "fans", "crowd", "customers"],
-    sub: "Cnncted is a creative marketing agency from Amsterdam. We build your whole online presence: strategy, content, social and growth, made by one team that's on set, in the edit and on your numbers.",
+    sub: "Cnncted is a creative marketing agency from Amsterdam. We build your whole online presence: strategy, content and social, made by one team that's on set, in the edit and on your numbers.",
     primary: "see our work",
     secondary: "start a project",
     reel: "Showreel: a road rally in Italy, a car interior and a violinist on stage at the Diversity Sport Awards",
@@ -64,7 +64,7 @@ export const en: Dictionary = {
   },
   services: {
     title: "everything your brand needs online, connected",
-    sub: "Hire us for one part or hand us the whole thing. Most partners start with content and grow into all four.",
+    sub: "Hire us for one part or hand us the whole thing. Most partners start with content and grow into all three.",
     list: [
       {
         name: "strategy & brand",
@@ -81,11 +81,6 @@ export const en: Dictionary = {
         text: "Day-to-day channel management that turns content into a following, and a following into demand.",
         items: ["Platform management", "Community and engagement", "Captions and copy", "Monthly reporting"],
       },
-      {
-        name: "paid & growth",
-        text: "Paid social and amplification that puts the work in front of the right people, with numbers you can actually read.",
-        items: ["Meta, TikTok and Google ads", "Influencer collaborations", "Campaign amplification", "Performance reporting"],
-      },
     ],
   },
   process: {
@@ -98,13 +93,13 @@ export const en: Dictionary = {
       { name: "create", text: "Photography, video and campaigns that bring that position to life." },
       {
         name: "amplify",
-        text: "The work goes out where it counts, organic and paid, to the people who should see it.",
+        text: "The work goes out where it counts, on the channels and at the moments your audience is actually there.",
       },
       { name: "grow", text: "We track what works, fix what doesn't and build on it, month after month." },
     ],
   },
   numbers: [
-    { value: "4", label: "disciplines", text: "Strategy, content, social and growth under one roof." },
+    { value: "3", label: "disciplines", text: "Strategy, content and social under one roof." },
     { value: "1", label: "team", text: "The people who plan the shoot are the ones holding the camera." },
     { value: "0", label: "handoffs", text: "No chain of freelancers between your brief and the result." },
   ],
@@ -120,7 +115,7 @@ export const en: Dictionary = {
     secondary: "book a call",
   },
   footer: {
-    tagline: "A creative marketing agency for brands that want to be seen. Strategy, content, social and growth, connected.",
+    tagline: "A creative marketing agency for brands that want to be seen. Strategy, content and social, connected.",
     site: "Site",
     contact: "Contact",
     social: "Social",
@@ -135,7 +130,7 @@ export const en: Dictionary = {
   },
   servicesPage: {
     title: "what we do",
-    sub: "Four disciplines, one crew. Pick the part you need, or hand us the whole picture and we'll connect it.",
+    sub: "Three disciplines, one crew. Pick the part you need, or hand us the whole picture and we'll connect it.",
     included: "What's included",
     packagesTitle: "three ways to start",
     packagesSub: "Every brand starts somewhere different. Scope decides the price, so we quote per project after a first call.",
@@ -172,7 +167,7 @@ export const en: Dictionary = {
   about: {
     title: "built by people who'd rather be on set",
     intro:
-      "Cnncted started with a camera, a pitch and a belief that brands deserve more than an agency that never leaves the office. Today we run the whole picture for the brands we work with: strategy, content, social and growth.",
+      "Cnncted started with a camera, a pitch and a belief that brands deserve more than an agency that never leaves the office. Today we run the whole picture for the brands we work with: strategy, content and social.",
     story: [
       {
         title: "why these worlds",
@@ -224,7 +219,7 @@ export const en: Dictionary = {
       message: "Tell us more",
       messagePlaceholder: "Where is your brand now, and where do you want it to be?",
     },
-    needs: ["Strategy & brand", "Content & production", "Social & community", "Paid & growth", "All of it", "Not sure yet"],
+    needs: ["Strategy & brand", "Content & production", "Social & community", "All of it", "Not sure yet"],
     budgets: ["Under €2.5k", "€2.5k to €5k", "€5k to €10k", "€10k+"],
     sources: ["Instagram", "LinkedIn", "Google", "Recommendation", "Saw your work at an event", "Other"],
     send: "send message",

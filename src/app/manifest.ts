@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Cnncted",
     short_name: "Cnncted",
-    description: "Creative marketing agency from Amsterdam: strategy, content, social and growth.",
+    description: "Creative marketing agency from Amsterdam: strategy, content and social.",
     start_url: "/en",
     display: "standalone",
     background_color: "#ffffff",

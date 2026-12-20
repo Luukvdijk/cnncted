@@ -23,7 +23,6 @@ const photos = [
   { src: "/media/team-floris.jpg", alt: "Floris filming pitch-side with a gimbal", position: "50% 30%" },
   { src: "/media/hospitality-dessert.jpg", alt: "Plated dessert shot for a fine-dining kitchen", position: "50% 55%" },
   { src: "/media/events-night.jpg", alt: "Guests laughing at a nightlife event", position: "50% 35%" },
-  { src: "/media/sport-keeper-dive.jpg", alt: "Goalkeeper mid-air in a diving save", position: "50% 40%" },
 ];
 
 export default async function ServicesPage({ params }: PageProps<"/[lang]/services">) {
