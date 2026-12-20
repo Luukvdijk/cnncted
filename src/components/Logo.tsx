@@ -19,7 +19,7 @@ export function Logo({ href, label = "Cnncted home" }: { href: string; label?: s
         width={40}
         height={40}
         priority
-        className="size-9 rounded-full transition-transform duration-700 ease-(--ease-out-expo) group-hover:rotate-[-24deg] md:size-10"
+        className="size-9 rounded-full md:size-10"
       />
       <span className="text-[1.45rem] font-extrabold tracking-[-0.06em] transition-colors duration-500 ease-(--ease-out-expo) group-hover:text-lime group-focus-visible:text-lime md:text-[1.6rem]">
         cnncted
