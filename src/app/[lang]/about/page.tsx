@@ -72,11 +72,11 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             </Reveal>
             <p className="lead text-grey md:col-span-5">{a.teamSub}</p>
           </div>
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 md:mt-20 md:gap-6">
+          <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-4 md:mt-20 md:gap-6">
             {a.team.map((p, i) => (
-              <FadeIn key={p.name} delay={i * 0.1} className={i === 1 ? "md:mt-28" : ""}>
+              <FadeIn key={p.name} delay={i * 0.1} className={i === 1 ? "sm:mt-20 md:mt-28" : ""}>
                 <div className="aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-mist">
-                  <Media item={p.photo} sizes="(min-width: 640px) 50vw, 100vw" />
+                  <Media item={p.photo} sizes="(min-width: 640px) 33vw, 100vw" />
                 </div>
                 <h3 className="h3 mt-6">
                   {p.name}

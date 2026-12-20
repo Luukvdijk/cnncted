@@ -8,13 +8,13 @@ const img = (src: string, alt: string, width: number, height: number): Media => 
   height,
 });
 
-const vid = (name: string, alt: string): Media => ({
+const vid = (name: string, alt: string, width = 1280, height = 720): Media => ({
   type: "video",
   src: `/media/${name}.mp4`,
   poster: `/media/${name}-poster.jpg`,
   alt,
-  width: 1280,
-  height: 720,
+  width,
+  height,
 });
 
 export const en: Dictionary = {
@@ -160,13 +160,18 @@ export const en: Dictionary = {
     team: [
       {
         name: "Floris",
-        role: "Founder and creative direction",
+        role: "Co-founder, creative direction",
         photo: img("team-floris.jpg", "Floris filming pitch-side with a gimbal", 1584, 2400),
       },
       {
         name: "Joshua",
-        role: "Photography and film",
-        photo: img("team-joshua-crop.jpg", "Joshua shooting with a telephoto lens from pitch level", 1000, 1250),
+        role: "Co-founder, photography and film",
+        photo: img("team-joshua-pfp.jpg", "Portrait of Joshua leaning on a railing at a night venue", 900, 1600),
+      },
+      {
+        name: "Leati",
+        role: "Editor and social media manager",
+        photo: img("team-leati.jpg", "Portrait of Leati in glasses on a sofa", 1200, 1818),
       },
     ],
     valuesTitle: "how we work",
@@ -234,6 +239,7 @@ export const en: Dictionary = {
       services: ["Photography", "Content", "Social"],
       year: "2025 to now",
       cover: img("hospitality-dessert.jpg", "Plated dessert at a fine-dining kitchen", 1600, 2400),
+      hoverVideo: "/media/hospitality-luminair.mp4",
       challenge:
         "The food was already exceptional. The content around it wasn't: inconsistent, dimly lit and easy to scroll past on a feed built for split-second decisions.",
       approach:
@@ -242,6 +248,7 @@ export const en: Dictionary = {
       gallery: [
         img("hospitality-dessert.jpg", "Plated dessert with a quenelle and cocoa dust", 1600, 2400),
         img("hospitality-sparkler.jpg", "Bottle service with a sparkler at the bar", 1351, 2400),
+        vid("hospitality-luminair", "Sunset drinks, cocktails being shaken and guests on a rooftop bar in Amsterdam", 720, 1298),
       ],
       result: "An ongoing content partnership covering the kitchen, the bar and the room. Still running.",
     },
@@ -255,6 +262,7 @@ export const en: Dictionary = {
       services: ["Photography", "Video", "Content"],
       year: "2025 to now",
       cover: img("sport-keeper-dive.jpg", "Goalkeeper mid-air in a diving save", 1519, 2048),
+      hoverVideo: "/media/sport-barca.mp4",
       challenge:
         "Match highlights already existed. What was missing was the culture around the team: training, the sideline and the moments in between that make a following feel personal.",
       approach:
@@ -263,6 +271,7 @@ export const en: Dictionary = {
       gallery: [
         img("sport-sprint-bw.jpg", "Black and white shot of a player sprinting in training", 1152, 2048),
         img("sport-squad.jpg", "Players sitting together on the pitch between drills", 2048, 1287),
+        vid("sport-barca", "Youth academy players cheering for the camera and sprinting across the pitch"),
         img("sport-strike-blur.jpg", "Motion-blurred player striking the ball", 1152, 2048),
         img("sport-run.jpg", "Player laughing mid-run on the training pitch", 1152, 2048),
         img("sport-keeper-sit.jpg", "Goalkeeper sitting on the pitch with the ball", 1152, 2048),
@@ -322,6 +331,7 @@ export const en: Dictionary = {
         img("events-festival.jpg", "Wide shot of a festival crowd and stage", 2048, 1152),
         vid("events-stage", "Violinist performing at the Diversity Sport Awards"),
         img("events-night.jpg", "Guests laughing at a nightlife event", 1200, 1800),
+        vid("events-vyra", "Crowd dancing and a DJ playing at a club night", 720, 1280),
         img("events-violin.jpg", "Violinist on stage under green and purple lights", 2048, 1152),
       ],
       result: "Same-week recap content, delivered while people were still talking about it.",
