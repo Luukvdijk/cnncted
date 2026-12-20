@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, ViewTransition } from "react";
 import type { Case } from "@/content";
+import { prefersReducedMotion } from "@/lib/gsap";
 import { Dot } from "./Dot";
 
 /** A project tile. Its cover morphs into the case page hero on click. */
@@ -17,6 +18,7 @@ export function CaseCard({
   className = "",
   heading: Heading = "h3",
   priority = false,
+  madeLabel,
 }: {
   c: Case;
   lang: string;
@@ -27,6 +29,8 @@ export function CaseCard({
   className?: string;
   heading?: "h2" | "h3";
   priority?: boolean;
+  /** When set, the card also lists the deliverables as chips (work overview). */
+  madeLabel?: string;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const cover = c.cover.type === "video" ? c.cover.poster : c.cover.src;
@@ -35,7 +39,7 @@ export function CaseCard({
     <Link
       href={`/${lang}/work/${c.slug}`}
       className={`group block ${className}`}
-      onMouseEnter={() => video.current?.play().catch(() => {})}
+      onMouseEnter={() => !prefersReducedMotion() && video.current?.play().catch(() => {})}
       onMouseLeave={() => video.current?.pause()}
     >
       <ViewTransition name={`case-${c.slug}`} share="morph" default="none">
@@ -57,7 +61,7 @@ export function CaseCard({
               playsInline
               preload="none"
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:hidden"
             />
           )}
           {/* Hover/focus label inside the card (no cursor follower). */}
@@ -68,17 +72,30 @@ export function CaseCard({
             {viewLabel}
             <span aria-hidden="true">→</span>
           </span>
-          <span className="absolute top-4 left-4 flex gap-1.5 text-[0.8rem] font-semibold text-ink">
+          <span className="absolute top-4 left-4 flex gap-1.5 text-[0.8rem] font-semibold whitespace-nowrap text-ink">
             <span className="rounded-full bg-paper px-3.5 py-1.5">{c.sector}</span>
             <span className="rounded-full bg-paper/80 px-3.5 py-1.5 backdrop-blur">{c.year}</span>
           </span>
         </div>
       </ViewTransition>
-      <Heading className={`h3 mt-5 ${titleClassName}`}>
+      <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.95rem]">
+        <span className="font-bold tracking-[-0.02em]">{c.brand}</span>
+        {madeLabel && <span className="meta">{c.services.join(" / ")}</span>}
+      </p>
+      <Heading className={`h3 mt-2 ${titleClassName}`}>
         {c.title}
         <Dot />
       </Heading>
       <p className="meta mt-2 max-w-md">{c.summary}</p>
+      {madeLabel && (
+        <ul aria-label={madeLabel} className="mt-5 flex flex-wrap gap-2">
+          {c.deliverables.map((d) => (
+            <li key={d} className="rounded-full border border-line px-4 py-2 text-[0.9rem] font-medium">
+              {d}
+            </li>
+          ))}
+        </ul>
+      )}
     </Link>
   );
 }

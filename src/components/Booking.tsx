@@ -1,26 +1,76 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site, type Dictionary } from "@/content";
 import { track } from "@/lib/track";
 
+const NS = "intro-call";
+
+type CalApi = ((...args: unknown[]) => void) & { ns: Record<string, (...args: unknown[]) => void>; loaded?: boolean; q?: unknown[] };
+declare global {
+  interface Window {
+    Cal?: CalApi;
+  }
+}
+
+/** Cal.com's own loader snippet: queues calls until embed.js has arrived. */
+function loadCal() {
+  if (window.Cal) return window.Cal;
+  const push = (api: { q: unknown[] }, args: unknown) => api.q.push(args);
+  const cal = function (...args: unknown[]) {
+    const c = window.Cal as CalApi & { q: unknown[] };
+    if (!c.loaded) {
+      c.ns = {};
+      c.q = c.q || [];
+      const s = document.createElement("script");
+      s.src = "https://app.cal.com/embed/embed.js";
+      document.head.appendChild(s);
+      c.loaded = true;
+    }
+    if (args[0] === "init") {
+      const api = function (...a: unknown[]) {
+        push(api as unknown as { q: unknown[] }, a);
+      } as unknown as ((...a: unknown[]) => void) & { q: unknown[] };
+      api.q = [];
+      const namespace = args[1];
+      if (typeof namespace === "string") {
+        c.ns[namespace] = c.ns[namespace] || api;
+        push(c.ns[namespace] as unknown as { q: unknown[] }, args);
+        push(c, ["initNamespace", namespace]);
+      } else push(c, args);
+      return;
+    }
+    push(c, args);
+  } as CalApi;
+  window.Cal = cal;
+  return cal;
+}
+
 /**
- * Calendly inside the site. It loads on click: until then no request goes to Calendly,
+ * Cal.com inside the site. It loads on click: until then no request goes to Cal.com,
  * so no third-party cookies and nothing heavy on the contact page's first load.
  */
 export function Booking({ t }: { t: Dictionary["contact"]["book"] }) {
   const [open, setOpen] = useState(false);
-  const [height, setHeight] = useState<number | null>(null);
+  const holder = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin !== "https://calendly.com" || typeof e.data?.event !== "string") return;
-      if (e.data.event === "calendly.page_height") setHeight(parseInt(e.data.payload?.height, 10) || null);
-      if (e.data.event === "calendly.event_scheduled") track("book_call", { method: "calendly" });
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    if (!open || !holder.current) return;
+    const Cal = loadCal();
+    Cal("init", NS, { origin: "https://app.cal.com" });
+    const ns = Cal.ns[NS];
+    ns("inline", {
+      elementOrSelector: holder.current,
+      calLink: new URL(site.booking).pathname.slice(1),
+      config: { layout: "month_view", theme: "light" },
+    });
+    ns("ui", {
+      theme: "light",
+      layout: "month_view",
+      hideEventTypeDetails: false,
+      cssVarsPerTheme: { light: { "cal-brand": "#0e0e10" } },
+    });
+    ns("on", { action: "bookingSuccessful", callback: () => track("book_call", { method: "cal.com" }) });
   }, [open]);
 
   if (!open) {
@@ -31,7 +81,7 @@ export function Booking({ t }: { t: Dictionary["contact"]["book"] }) {
           type="button"
           onClick={() => {
             setOpen(true);
-            track("calendly_open");
+            track("booking_open");
           }}
           className="btn btn-lime shrink-0"
         >
@@ -42,29 +92,12 @@ export function Booking({ t }: { t: Dictionary["contact"]["book"] }) {
     );
   }
 
-  const src = new URL(site.calendly);
-  src.search = new URLSearchParams({
-    embed_type: "Inline",
-    embed_domain: window.location.host,
-    hide_gdpr_banner: "1",
-    background_color: "ffffff",
-    text_color: "0e0e10",
-    primary_color: "0e0e10",
-  }).toString();
-
   return (
     <div className="overflow-hidden rounded-[1.5rem] border border-line bg-paper">
-      <iframe
-        src={src.toString()}
-        title={t.frameTitle}
-        className="block w-full transition-[height] duration-500"
-        style={{ height: height ? `${height}px` : undefined }}
-        // Calendly's own layout needs room before it reports its height.
-        height={height ?? 1100}
-      />
+      <div ref={holder} aria-label={t.frameTitle} className="min-h-[30rem] w-full overflow-auto" />
       <p className="border-t border-line px-6 py-4 text-[0.95rem] text-grey">
         {t.fallback}{" "}
-        <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="link-line text-ink">
+        <a href={site.booking} target="_blank" rel="noopener noreferrer" className="link-line text-ink">
           {t.fallbackLink}
         </a>
       </p>

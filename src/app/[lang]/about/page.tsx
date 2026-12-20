@@ -37,29 +37,22 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
       </section>
 
+      {/* Each story sits under its photo, so the staggered columns have no empty gap. */}
       <section className="py-20 md:py-32">
-        <div className="wrap grid gap-5 md:grid-cols-12 md:gap-6">
-          {/* No fade: this photo is the page's largest paint (LCP), so it shows as soon as it arrives. */}
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem] md:col-span-7">
-            <Image src="/media/sport-squad.jpg" alt="Players sitting together on the pitch between drills" fill sizes="(min-width: 768px) 58vw, 100vw" priority className="object-cover" />
+        <div className="wrap grid gap-14 md:grid-cols-12 md:gap-6">
+          <div className="md:col-span-7">
+            {/* No fade: this photo is the page's largest paint (LCP), so it shows as soon as it arrives. */}
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem]">
+              <Image src="/media/sport-squad.jpg" alt="Players sitting together on the pitch between drills" fill sizes="(min-width: 768px) 58vw, 100vw" priority className="object-cover" />
+            </div>
+            <Story s={a.story[0]} />
           </div>
-          <FadeIn delay={0.1} className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] md:col-span-5 md:mt-32">
-            <Image src="/media/hospitality-sparkler.jpg" alt="Bottle service with a sparkler at a bar" fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
-          </FadeIn>
-        </div>
-      </section>
-
-      <section className="pb-24 md:pb-36">
-        <div className="wrap grid gap-14 md:grid-cols-2 md:gap-8">
-          {a.story.map((s, i) => (
-            <FadeIn key={s.title} delay={i * 0.1}>
-              <h2 className="h3">
-                {s.title}
-                <Dot />
-              </h2>
-              <p className="lead mt-5 max-w-xl text-grey">{s.text}</p>
+          <div className="md:col-span-5 md:mt-32">
+            <FadeIn delay={0.1} className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem]">
+              <Image src="/media/hospitality-sparkler.jpg" alt="Bottle service with a sparkler at a bar" fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
             </FadeIn>
-          ))}
+            <Story s={a.story[1]} />
+          </div>
         </div>
       </section>
 
@@ -111,5 +104,17 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
       <CtaBlock lang={lang} t={t.cta} />
     </PageShell>
+  );
+}
+
+function Story({ s }: { s: { title: string; text: string } }) {
+  return (
+    <FadeIn className="mt-10 md:mt-14 md:pr-[8%]">
+      <h2 className="h3">
+        {s.title}
+        <Dot />
+      </h2>
+      <p className="lead mt-5 max-w-xl text-grey">{s.text}</p>
+    </FadeIn>
   );
 }
