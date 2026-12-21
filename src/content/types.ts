@@ -25,6 +25,10 @@ export type Case = {
   gallery: Media[];
   behindTheScenes?: { title: string; text: string; media: Media[] };
   result: string;
+  /** One-line outcome: the line under the title on the work overview and the results headline. */
+  outcome: string;
+  /** Result tiles. Only true facts: swap in real numbers (views, reach, bookings) once the client shares them. */
+  stats: { value: string; label: string }[];
 };
 
 export type Service = {
@@ -57,7 +61,7 @@ export type Dictionary = {
     price: string;
     packages: { name: string; text: string; items: string[] }[];
   };
-  casePage: { back: string; client: string; sector: string; services: string; year: string; challenge: string; approach: string; result: string; next: string };
+  casePage: { back: string; client: string; sector: string; services: string; year: string; challenge: string; approach: string; result: string; next: string; handled: string; content: string; results: string };
   about: {
     title: string;
     intro: string;

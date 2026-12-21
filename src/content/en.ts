@@ -159,10 +159,13 @@ export const en: Dictionary = {
     sector: "Sector",
     services: "What we did",
     year: "Year",
-    challenge: "The challenge",
-    approach: "Our approach",
+    challenge: "the brief",
+    approach: "how we did it",
     result: "The result",
     next: "next project",
+    handled: "what we handled",
+    content: "content we made",
+    results: "results",
   },
   about: {
     title: "built by people who'd rather be on set",
@@ -276,6 +279,8 @@ export const en: Dictionary = {
         vid("hospitality-luminair", "Sunset drinks, cocktails being shaken and guests on the LuminAir rooftop in Amsterdam", 720, 1298),
       ],
       result: "An ongoing content partnership covering the kitchen, the bar and the room. Still running.",
+      outcome: "One visual language for the kitchen, the bar and the rooftop.",
+      stats: [{ value: "2025", label: "partner since, and still running" }, { value: "2", label: "venues in one feed: a rooftop and a fine-dining kitchen" }, { value: "3", label: "content formats from every service night" }],
     },
     {
       slug: "sport",
@@ -314,6 +319,8 @@ export const en: Dictionary = {
         ],
       },
       result: "A growing library of match and behind-the-scenes content, used across the club's channels and in sponsor reporting.",
+      outcome: "A content library the club uses on its channels and in sponsor reports.",
+      stats: [{ value: "2025", label: "on the squad since" }, { value: "4", label: "content streams: aftermovie, match day, training, behind the scenes" }, { value: "Pitch-side", label: "at every session, not just match day" }],
     },
     {
       slug: "lifestyle",
@@ -339,6 +346,8 @@ export const en: Dictionary = {
         img("lifestyle-rally.jpg", "Crowd watching sports cars at a road rally", 2048, 1152),
       ],
       result: "Content cut fast and shipped while the story was still relevant.",
+      outcome: "One road rally, cut into a film, portraits and social edits.",
+      stats: [{ value: "1", label: "shoot on location, no studio" }, { value: "3", label: "formats from that one shoot" }, { value: "Feed-first", label: "cut for vertical, social-first platforms" }],
     },
     {
       slug: "events",
@@ -366,6 +375,8 @@ export const en: Dictionary = {
         img("events-violin.jpg", "Violinist on stage under green and purple lights", 2048, 1152),
       ],
       result: "Same-week recap content, delivered while people were still talking about it.",
+      outcome: "Recaps out the same week, while the night was still trending.",
+      stats: [{ value: "Same week", label: "recaps delivered after every event" }, { value: "3", label: "event types: club nights, festivals, award shows" }, { value: "Full arc", label: "stage, crowd, performance and after-hours" }],
     },
   ],
 };

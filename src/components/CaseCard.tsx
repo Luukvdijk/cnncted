@@ -86,7 +86,14 @@ export function CaseCard({
         {c.title}
         <Dot />
       </Heading>
-      <p className="meta mt-2 max-w-md">{c.summary}</p>
+      {madeLabel ? (
+        <p className="mt-3 flex max-w-md items-baseline gap-2.5 text-[1.05rem] leading-snug font-semibold tracking-[-0.015em]">
+          <span aria-hidden="true" className="size-2 shrink-0 translate-y-[-0.1em] rounded-full bg-lime-deep" />
+          {c.outcome}
+        </p>
+      ) : (
+        <p className="meta mt-2 max-w-md">{c.summary}</p>
+      )}
       {madeLabel && (
         <ul aria-label={madeLabel} className="mt-5 flex flex-wrap gap-2">
           {c.deliverables.map((d) => (

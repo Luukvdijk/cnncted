@@ -68,60 +68,108 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
           ],
         })}
       />
+      {/* Order follows what a prospect wants to know: who, what was asked, what came out, what we did, then the work. */}
       <section className="pt-32 md:pt-44">
         <div className="wrap">
           <Link href={`/${lang}/work`} className="link-pad -my-3 inline-block py-3 text-base font-semibold"><span className="link-line">← {l.back}</span></Link>
-          <Reveal as="h1" immediate className="mt-10 max-w-[14ch] text-[clamp(2.8rem,7.4vw,8.25rem)] leading-[0.98] font-extrabold tracking-[-0.055em] md:mt-14">
+          <p className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 md:mt-14">
+            <span className="text-[1.05rem] font-bold tracking-[-0.02em]">{c.brand}</span>
+            <span className="meta">
+              {c.sector}, {c.year}
+            </span>
+          </p>
+          <Reveal as="h1" immediate className="mt-4 max-w-[15ch] text-[clamp(2.6rem,6.4vw,7rem)] leading-[0.98] font-extrabold tracking-[-0.055em]">
             <Highlight text={c.title} word={c.highlight} />
             <Dot />
           </Reveal>
-          <FadeIn as="dl" className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-6 md:mt-16 md:grid-cols-4">
-            <Fact term={l.client} value={c.client} />
-            <Fact term={l.sector} value={c.sector} />
-            <Fact term={l.services} value={c.services.join(", ")} />
-            <Fact term={l.year} value={c.year} />
-          </FadeIn>
         </div>
 
-        <div className="wrap mt-10 md:mt-14">
-          <ViewTransition name={`case-${c.slug}`} share="morph" default="none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-ink-soft sm:aspect-[16/10] lg:aspect-[21/9]">
-              <Image src={cover} alt={c.cover.alt} fill priority sizes="100vw" className="object-cover object-[50%_42%]" />
+        <div className="wrap mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-8">
+          <FadeIn immediate delay={0.2} className="md:col-span-7 md:pr-8">
+            <p className="lead text-[clamp(1.2rem,1.6vw,1.5rem)] leading-[1.4] font-medium tracking-[-0.01em]">{c.summary}</p>
+            <h2 className="h3 mt-10 md:mt-14">
+              {l.challenge}
+              <Dot />
+            </h2>
+            <p className="lead mt-4 text-grey">{c.challenge}</p>
+            <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-6">
+              <Fact term={l.client} value={c.client} />
+              <Fact term={l.services} value={c.services.join(", ")} />
+            </dl>
+          </FadeIn>
+          <div className="md:col-span-5">
+            <ViewTransition name={`case-${c.slug}`} share="morph" default="none">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-ink-soft md:aspect-[4/5]">
+                <Image src={cover} alt={c.cover.alt} fill priority sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_42%]" />
+              </div>
+            </ViewTransition>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-2 pt-24 md:px-4 md:pt-36">
+        <div className="on-lime rounded-[2rem] bg-lime px-6 py-16 md:rounded-[2.5rem] md:px-12 md:py-24 lg:px-16">
+          <div className="grid gap-8 md:grid-cols-12 md:gap-8">
+            <h2 className="h3 md:col-span-4">
+              {l.results}
+              <Dot />
+            </h2>
+            <div className="md:col-span-8">
+              <FadeIn as="p" className="max-w-[20ch] text-[clamp(2rem,4.2vw,4.2rem)] leading-[1] font-bold tracking-[-0.045em]">
+                {c.outcome}
+              </FadeIn>
             </div>
-          </ViewTransition>
+          </div>
+          <FadeIn as="dl" className="mt-14 grid gap-px overflow-hidden rounded-[1.25rem] bg-ink/15 sm:grid-cols-3 md:mt-20">
+            {c.stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse justify-end gap-3 bg-lime p-6 sm:pr-8 md:p-8 md:pr-10">
+                <dt className="max-w-[24ch] text-[1rem] leading-snug font-medium text-ink/75">{s.label}</dt>
+                <dd className="text-[clamp(2.4rem,4.6vw,4.4rem)] leading-none font-extrabold tracking-[-0.05em]">{s.value}</dd>
+              </div>
+            ))}
+          </FadeIn>
         </div>
       </section>
 
       <section className="py-24 md:py-36">
         <div className="wrap grid gap-14 md:grid-cols-12 md:gap-8">
-          <FadeIn className="md:col-span-5">
-            <h2 className="h3">
-              {l.challenge}
-              <Dot />
-            </h2>
-            <p className="lead mt-5 text-grey">{c.challenge}</p>
-          </FadeIn>
-          <FadeIn delay={0.1} className="md:col-span-6 md:col-start-7">
+          <FadeIn className="md:col-span-6">
             <h2 className="h3">
               {l.approach}
               <Dot />
             </h2>
             <p className="lead mt-5 text-grey">{c.approach}</p>
           </FadeIn>
+          <FadeIn delay={0.1} className="md:col-span-5 md:col-start-8">
+            <h2 className="h3">
+              {l.handled}
+              <Dot />
+            </h2>
+            <ul className="mt-5 border-t border-line">
+              {c.deliverables.map((d) => (
+                <li key={d} className="flex items-center gap-4 border-b border-line py-4 text-[1.15rem] font-semibold tracking-[-0.02em]">
+                  <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-lime-deep" />
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
         </div>
       </section>
 
       <section className="pb-24 md:pb-36">
         <div className="wrap">
-          <Reveal className="h2 max-w-[16ch]">
-            {c.createdTitle}
-          </Reveal>
-          <div className="mt-14 columns-1 gap-5 sm:columns-2 md:mt-20 md:gap-6 lg:columns-3">
+          <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-8">
+            <h2 className="h2 md:col-span-7">
+              {l.content}
+              <Dot />
+            </h2>
+            <p className="meta text-base md:col-span-5">{c.createdTitle}</p>
+          </div>
+          <div className={`mt-10 grid grid-cols-2 gap-3 md:mt-14 md:gap-4 ${c.gallery.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
             {c.gallery.map((m, i) => (
-              <FadeIn key={`${m.src}-${i}`} className="mb-5 break-inside-avoid md:mb-6">
-                <div className="overflow-hidden rounded-[1.25rem] bg-mist" style={{ aspectRatio: `${m.width} / ${m.height}` }}>
-                  <Media item={m} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-                </div>
+              <FadeIn key={`${m.src}-${i}`} className={`relative overflow-hidden rounded-[1rem] bg-mist ${galleryTile(i, c.gallery.length)}`}>
+                <Media item={m} sizes="(min-width: 768px) 25vw, 50vw" />
               </FadeIn>
             ))}
           </div>
@@ -129,21 +177,19 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
       </section>
 
       {c.behindTheScenes && (
-        <section className="px-2 pb-24 md:px-4 md:pb-36">
-          <div className="grid gap-10 rounded-[2rem] bg-mist p-6 md:grid-cols-12 md:rounded-[2.5rem] md:p-12 lg:p-16">
-            <FadeIn className="md:col-span-4 md:self-center">
-              <h2 className="h2 text-[clamp(2.2rem,4vw,4rem)]">
+        <section className="pb-24 md:pb-36">
+          <div className="wrap grid gap-8 border-t border-line pt-10 md:grid-cols-12 md:gap-8">
+            <FadeIn className="md:col-span-5">
+              <h2 className="h3">
                 {c.behindTheScenes.title}
                 <Dot />
               </h2>
-              <p className="lead mt-6 text-grey">{c.behindTheScenes.text}</p>
+              <p className="lead mt-5 text-grey">{c.behindTheScenes.text}</p>
             </FadeIn>
-            <div className="grid grid-cols-2 gap-4 md:col-span-8 md:gap-6">
+            <div className="grid grid-cols-2 gap-3 md:col-span-6 md:col-start-7 md:gap-4">
               {c.behindTheScenes.media.map((m) => (
-                <FadeIn key={m.src} className="overflow-hidden rounded-[1.25rem]" >
-                  <div className="aspect-[4/5]">
-                    <Media item={m} sizes="(min-width: 768px) 30vw, 50vw" />
-                  </div>
+                <FadeIn key={m.src} className="relative aspect-[4/5] overflow-hidden rounded-[1rem]">
+                  <Media item={m} sizes="(min-width: 768px) 25vw, 50vw" />
                 </FadeIn>
               ))}
             </div>
@@ -151,19 +197,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
         </section>
       )}
 
-      <section className="px-2 md:px-4">
-        <div className="on-lime rounded-[2rem] bg-lime px-6 py-20 md:rounded-[2.5rem] md:px-12 md:py-28 lg:px-16">
-          <h2 className="h3">
-            {l.result}
-            <Dot />
-          </h2>
-          <FadeIn as="p" className="mt-8 max-w-[22ch] text-[clamp(2rem,4.6vw,4.6rem)] leading-[1] font-bold tracking-[-0.045em]">
-            {c.result}
-          </FadeIn>
-        </div>
-      </section>
-
-      <section className="py-24 md:py-36">
+      <section className="pb-24 md:pb-36">
         <div className="wrap">
           <Link
             href={`/${lang}/work/${next.slug}`}
@@ -194,6 +228,14 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
       </section>
     </PageShell>
   );
+}
+
+/** Even rows at every width: with an odd count the first tile goes wide on phones, and with 5 or 9 it takes a 2x2 block on desktop. */
+function galleryTile(i: number, n: number) {
+  if (i !== 0) return "aspect-[4/5]";
+  const phone = n % 2 === 1 ? "col-span-2 aspect-[4/3]" : "aspect-[4/5]";
+  const desk = n % 4 === 1 ? "md:col-span-2 md:row-span-2 md:aspect-auto" : "md:col-span-1 md:aspect-[4/5]";
+  return `${phone} ${desk}`;
 }
 
 function Fact({ term, value }: { term: string; value: string }) {
